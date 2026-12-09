@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:create": "createdb fleetpacket",
+    "db:schema": "psql -v ON_ERROR_STOP=1 -d fleetpacket -f ./sql/init.sql",
+    "db:seed": "psql -v ON_ERROR_STOP=1 -d fleetpacket -f ./sql/seed.sql"
+
   },
   "dependencies": {
     "next": "16.4.6",

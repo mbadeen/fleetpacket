@@ -1,0 +1,9 @@
+\ir schema/enums.sql
+\ir schema/companies.sql
+\ir schema/users.sql
+\ir schema/team_invitations.sql
+\ir schema/assets.sql
+\ir schema/compliance_records.sql
+\ir schema/share_links.sql
+\ir schema/share_link_assets.sql
+\ir schema/alert_logs.sql
