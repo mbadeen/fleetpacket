@@ -1,17 +1,31 @@
+import 'styles/main.css';
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+
+const headingFont = localFont({
+  src: '../assets/fonts/roboto-slab.ttf',
+  variable: '--headings-font',
+  display: 'swap',
+});
+
+const bodyFont = localFont({
+  src: '../assets/fonts/inter.ttf',
+  variable: '--body-font',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'FleetPacket',
   description: 'Digital compliance binder for commercial fleets',
 };
 
-interface RootLayoutProps {
+type RootLayoutProps = Readonly<{
   children: React.ReactNode;
-}
+}>;
 
 const RootLayout = ({ children }: RootLayoutProps) => {
   return (
-    <html lang="en-US">
+    <html lang="en-US" className={`${headingFont.variable} ${bodyFont.variable}`}>
       <body>{children}</body>
     </html>
   );

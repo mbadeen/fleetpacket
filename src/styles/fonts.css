@@ -1,0 +1,30 @@
+:root {
+  --body-font: inter, helvetica, arial, sans-serif;
+  --headings-font: roboto-slab, helvetica, arial, sans-serif;
+}
+
+p,
+a {
+  font-family: var(--body-font);
+  font-size: 1rem;
+  font-style: normal;
+}
+
+p {
+  line-height: 1.5rem;
+}
+
+h1,
+h2 {
+  font-family: var(--headings-font);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.25rem;
+  line-height: 5rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+}

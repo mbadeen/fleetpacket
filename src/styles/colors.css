@@ -1,0 +1,25 @@
+/* src/styles/colors.css */
+:root {
+  --bg-page: #ffffff;
+  --bg-subtle: #fafafa;
+  --bg-surface: #ffffff;
+  --border-strong: #d4d4d8;
+  --border-subtle: #e4e4e7;
+  --brand-accent: #18181b;
+  --brand-primary: #09090b;
+  --brand-primary-hover: #27272a;
+  --color-focus: #09090b;
+  --status-expired-bg: #fef2f2;
+  --status-expired-border: #fecaca;
+  --status-expired-text: #991b1b;
+  --status-expiring-bg: #fffbeb;
+  --status-expiring-border: #fde68a;
+  --status-expiring-text: #92400e;
+  --status-valid-bg: #ecfdf5;
+  --status-valid-border: #a7f3d0;
+  --status-valid-text: #065f46;
+  --text-inverse: #ffffff;
+  --text-muted: #71717a;
+  --text-primary: #09090b;
+  --text-secondary: #3f3f46;
+}
