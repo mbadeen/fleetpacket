@@ -1,0 +1,130 @@
+.button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  height: 26px;
+  justify-content: space-around;
+  padding: 0;
+  position: relative;
+  width: 34px;
+  z-index: 300;
+}
+
+.span {
+  background-color: var(--brand-primary);
+  height: 2px;
+  transform-origin: center;
+  width: 100%;
+}
+
+.topOpen,
+.bottomOpen,
+.middleOpen,
+.topClose,
+.middleClose,
+.bottomClose {
+  animation-duration: 0.3s;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.topOpen {
+  animation-name: rotateLeft;
+}
+
+.middleOpen {
+  animation-name: removeMiddle;
+}
+
+.bottomOpen {
+  animation-name: rotateRight;
+}
+
+.topClose {
+  animation-name: resetTop;
+}
+
+.middleClose {
+  animation-name: resetMiddle;
+}
+
+.bottomClose {
+  animation-name: resetBottom;
+}
+
+@keyframes rotateLeft {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  to {
+    transform: translateY(8.5px) rotate(45deg);
+  }
+}
+
+@keyframes rotateRight {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  to {
+    transform: translateY(-8.5px) rotate(-45deg);
+  }
+}
+
+@keyframes removeMiddle {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(-8.5px);
+  }
+}
+
+@keyframes resetTop {
+  from {
+    transform: translateY(8.5px) rotate(45deg);
+  }
+
+  to {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes resetMiddle {
+  from {
+    opacity: 0;
+    transform: translateX(-8.5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes resetBottom {
+  from {
+    transform: translateY(-8.5px) rotate(-45deg);
+  }
+
+  to {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topOpen,
+  .bottomOpen,
+  .middleOpen,
+  .topClose,
+  .middleClose,
+  .bottomClose {
+    animation: none;
+  }
+}

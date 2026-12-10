@@ -1,0 +1,29 @@
+.nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.link {
+  border-radius: 6px;
+  color: var(--text-secondary);
+  display: block;
+  font-size: 0.875rem;
+  padding: 1.5rem;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.link:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.linkActive {
+  background-color: var(--brand-primary);
+  color: var(--text-inverse);
+}
+
+.linkActive:hover {
+  background-color: var(--brand-primary-hover);
+  color: var(--text-inverse);
+}

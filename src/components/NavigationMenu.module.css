@@ -1,0 +1,55 @@
+.overlay {
+  background-color: rgba(9, 9, 11, 0.25);
+  border: none;
+  cursor: pointer;
+  inset: 0;
+  padding: 0;
+  position: fixed;
+  z-index: 200;
+}
+
+.overlay.open {
+  opacity: 1;
+  transition: opacity 0.3s ease, visibility 0s linear 0s;
+  visibility: visible;
+}
+
+.overlay.close {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+  visibility: hidden;
+}
+
+.aside {
+  background-color: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: 100vw;
+  padding: 4rem 0;
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 20rem;
+  z-index: 250;
+}
+
+.aside.open {
+  transform: translateX(0);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
+  visibility: visible;
+}
+
+.aside.close {
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.3s;
+  visibility: hidden;
+}
+
+@media (min-width: 600px) {
+  .aside {
+    width: 24rem;
+  }
+}
