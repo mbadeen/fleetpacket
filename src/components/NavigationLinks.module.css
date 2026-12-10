@@ -4,10 +4,7 @@
 }
 
 .link {
-  border-radius: 6px;
   color: var(--text-secondary);
-  display: block;
-  font-size: 0.875rem;
   padding: 1.5rem;
   text-decoration: none;
   transition: background-color 150ms ease, color 150ms ease;
