@@ -1,0 +1,6 @@
+.article {
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  padding: 3rem 1rem;
+  text-align: center;
+}
