@@ -18,12 +18,10 @@ const STATUS_STYLES: Record<ComplianceStatus, string> = {
   OVERDUE: styles.overdue,
 };
 
-const ComplianceBadge = ({ status }: ComplianceBadgeProps) => 
-  (
-    <span className={`${styles.badge} ${STATUS_STYLES[status]}`}>
-      {STATUS_LABELS[status]}
-    </span>
-  );
-
+const ComplianceBadge = ({ status }: ComplianceBadgeProps) => (
+  <span className={`${styles.badge} ${STATUS_STYLES[status]}`}>
+    {STATUS_LABELS[status]}
+  </span>
+);
 
 export default ComplianceBadge;
