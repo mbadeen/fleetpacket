@@ -7,6 +7,7 @@ export type AssetSummary = Readonly<{
   year: number | null;
   make: string | null;
   model: string | null;
+  vin: string | null;
   license_plate: string | null;
   total_docs: number;
   expired_docs: number;

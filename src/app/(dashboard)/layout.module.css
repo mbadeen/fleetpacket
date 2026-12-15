@@ -1,4 +1,10 @@
 .main {
   display: grid;
-  padding-top: 4rem;
+  padding: 5rem 1rem 1rem;
+}
+
+@media (min-width: 600px) {
+  .main {
+    padding: 6rem 2rem 2rem;
+  }
 }
