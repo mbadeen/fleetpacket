@@ -1,7 +1,7 @@
 import type { MouseEventHandler, ReactNode } from "react";
-import styles from "./Button.module.css";
+import type { ButtonVariant } from "types/ui";
 
-type ButtonVariant = "primary" | "secondary";
+import styles from "./Button.module.css";
 
 type ButtonProps = Readonly<{
   children: ReactNode;
@@ -9,7 +9,7 @@ type ButtonProps = Readonly<{
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
   onClick?: MouseEventHandler<HTMLButtonElement>;
-  "aria-label"?: string;
+  ariaLabel?: string;
 }>;
 
 const Button = ({
@@ -18,7 +18,7 @@ const Button = ({
   type = "button",
   disabled,
   onClick,
-  "aria-label": ariaLabel,
+  ariaLabel,
 }: ButtonProps) => {
   return (
     <button
@@ -34,3 +34,4 @@ const Button = ({
 };
 
 export default Button;
+

@@ -3,7 +3,7 @@
 import type { AssetSummary, AssetType } from "types/assets";
 import { getComplianceStatus } from "utils/compliance";
 import AssetDescription from "./AssetDescription";
-import Button from "components/Button";
+import ButtonLink from "components/ButtonLink";
 import ComplianceBadge from "components/ComplianceBadge";
 
 import styles from "./AssetCard.module.css";
@@ -30,18 +30,14 @@ export const AssetCard = ({
     asset.expiring_soon_docs,
   );
 
-  const article = [styles.article, isSelected ? styles.selected : ""]
-    .filter(Boolean)
-    .join(" ");
-
   return (
-    <article className={article}>
+    <article
+      className={`${styles.article} ${isSelected ? styles.selected : ""}`.trim()}
+    >
       <header className={styles.header}>
         <div>
           <h2>{asset.unit_number}</h2>
-          <p>
-            {ASSET_TYPE_LABELS[asset.asset_type]}
-          </p>
+          <p>{ASSET_TYPE_LABELS[asset.asset_type]}</p>
         </div>
         <ComplianceBadge status={complianceStatus} />
       </header>
@@ -57,10 +53,15 @@ export const AssetCard = ({
           />
           <span>Add to packet</span>
         </label>
-        <Button variant="secondary">View Asset</Button>
+        <ButtonLink
+          ariaLabel={`View asset ${asset.unit_number}`}
+          href={`/assets/${asset.id}`}
+          variant="secondary"
+        >
+          View Asset
+        </ButtonLink>
       </footer>
     </article>
-
   );
 };
 
