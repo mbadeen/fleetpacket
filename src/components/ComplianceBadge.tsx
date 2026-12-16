@@ -19,9 +19,9 @@ const STATUS_STYLES: Record<ComplianceStatus, string> = {
 };
 
 const ComplianceBadge = ({ status }: ComplianceBadgeProps) => (
-  <span className={`${styles.badge} ${STATUS_STYLES[status]}`}>
+  <p className={`${styles.badge} ${STATUS_STYLES[status]}`}>
     {STATUS_LABELS[status]}
-  </span>
+  </p>
 );
 
 export default ComplianceBadge;

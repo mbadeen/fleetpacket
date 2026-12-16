@@ -1,20 +1,36 @@
-import type { ComponentPropsWithoutRef } from "react";
-
+import type { MouseEventHandler, ReactNode } from "react";
 import styles from "./Button.module.css";
 
-type ButtonProps = ComponentPropsWithoutRef<"button"> &
-  Readonly<{
-    variant?: "primary" | "secondary";
-  }>;
+type ButtonVariant = "primary" | "secondary";
+
+type ButtonProps = Readonly<{
+  children: ReactNode;
+  variant?: ButtonVariant;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
+  "aria-label"?: string;
+}>;
 
 const Button = ({
   children,
-  type = "button",
   variant = "primary",
-}: ButtonProps) => (
-  <button className={`${styles.button} ${styles[variant]}`} type={type}>
-    {children}
-  </button>
-);
+  type = "button",
+  disabled,
+  onClick,
+  "aria-label": ariaLabel,
+}: ButtonProps) => {
+  return (
+    <button
+      aria-label={ariaLabel}
+      className={`${styles.button} ${styles[variant]}`}
+      disabled={disabled}
+      onClick={onClick}
+      type={type}
+    >
+      {children}
+    </button>
+  );
+};
 
 export default Button;

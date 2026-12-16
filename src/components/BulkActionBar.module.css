@@ -1,0 +1,65 @@
+.section,
+.summary {
+  display: grid;
+  gap: 1rem;
+}
+
+.section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  padding: 1rem;
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+  transform: translateY(100%);
+  transition:
+    border-color 0.3s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease;
+  visibility: hidden;
+}
+
+.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.summary {
+  gap: 0.75rem;
+}
+
+.summary > p {
+  font-weight: 500;
+  min-width: 9rem;
+  text-align: center;
+}
+
+/* one-off media query because things look weird at 600px */
+@media (min-width: 768px) {
+  .section,
+  .summary {
+    align-items: center;
+    display: flex;
+  }
+
+  .section {
+    justify-content: space-between;
+    padding: 1rem 2rem;
+  }
+
+  .summary > p {
+    min-width: 9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    transition: none;
+  }
+}

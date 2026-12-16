@@ -1,7 +1,7 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.5rem;
+  padding: 0.25rem 0.75rem;
   font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 500;
@@ -18,7 +18,7 @@
 .expiring {
   background-color: var(--status-expiring-bg);
   color: var(--status-expiring-text);
-  border-color: var(--status-expiring-border);
+  border-color: var(--status-expiring-text);
 }
 
 .overdue {

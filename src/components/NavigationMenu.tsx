@@ -14,14 +14,15 @@ const NavigationMenu = ({ isOpen, onClose }: NavigationMenuProps) => (
     <button
       aria-hidden="true"
       className={`${styles.overlay} ${isOpen ? styles.open : styles.close}`}
+      inert={!isOpen}
       onClick={onClose}
       tabIndex={-1}
       type="button"
     />
     <aside
-      aria-hidden={!isOpen}
       aria-label="Navigation Drawer"
       className={`${styles.aside} ${isOpen ? styles.open : styles.close}`}
+      inert={!isOpen}
     >
       <NavigationLinks onLinkClick={onClose} />
     </aside>
@@ -29,4 +30,3 @@ const NavigationMenu = ({ isOpen, onClose }: NavigationMenuProps) => (
 );
 
 export default NavigationMenu;
-

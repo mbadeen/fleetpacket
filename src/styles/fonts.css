@@ -4,7 +4,8 @@
 }
 
 p,
-a {
+a,
+label {
   color: var(--text-muted);
   font-family: var(--body-font);
   font-size: 0.875rem;
@@ -19,7 +20,7 @@ h1,
 h2 {
   color: var(--text-primary);
   font-family: var(--headings-font);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 h1 {
@@ -28,5 +29,4 @@ h1 {
 
 h2 {
   font-size: 1.25rem;
-  line-height: 2.5rem;
 }
