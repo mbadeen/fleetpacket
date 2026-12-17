@@ -3,8 +3,8 @@
 import type { AssetSummary, AssetType } from "types/assets";
 import { getComplianceStatus } from "utils/compliance";
 import AssetDescription from "./AssetDescription";
-import ButtonLink from "components/ButtonLink";
-import ComplianceBadge from "components/ComplianceBadge";
+import ButtonLink from "./ButtonLink";
+import ComplianceBadge from "./ComplianceBadge";
 
 import styles from "./AssetCard.module.css";
 

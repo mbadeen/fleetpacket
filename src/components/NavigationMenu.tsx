@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import NavigationLinks from './NavigationLinks';
 
 import styles from './NavigationMenu.module.css';
@@ -24,7 +25,9 @@ const NavigationMenu = ({ isOpen, onClose }: NavigationMenuProps) => (
       className={`${styles.aside} ${isOpen ? styles.open : styles.close}`}
       inert={!isOpen}
     >
-      <NavigationLinks onLinkClick={onClose} />
+      <Suspense fallback={null}>
+        <NavigationLinks onLinkClick={onClose} />
+      </Suspense>
     </aside>
   </>
 );

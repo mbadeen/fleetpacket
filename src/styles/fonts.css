@@ -17,16 +17,21 @@ p {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   color: var(--text-primary);
   font-family: var(--headings-font);
   font-weight: 700;
 }
 
 h1 {
-  font-size: 1.75rem;
+  font-size: 1.8rem;
 }
 
 h2 {
-  font-size: 1.25rem;
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.2rem;
 }
