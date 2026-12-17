@@ -1,0 +1,64 @@
+.header {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+}
+
+
+.titleGroup {
+  display: grid;
+  flex: 1;
+  gap: 0.5rem;
+}
+
+.bone {
+  animation: shimmer 1.5s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    var(--bg-subtle) 25%,
+    var(--border-subtle) 50%,
+    var(--bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  border-radius: 0.25rem;
+}
+
+.title {
+  height: 1.75rem;
+  max-width: 12rem;
+  width: 60%;
+}
+
+.subtitle {
+  height: 1rem;
+  max-width: 7rem;
+  width: 40%;
+}
+
+.button {
+  height: 2.25rem;
+  width: 7.5rem;
+}
+
+@media (min-width: 600px) {
+  .header {
+    padding-bottom: 2rem;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bone {
+    animation: none;
+  }
+}

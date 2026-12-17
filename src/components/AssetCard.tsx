@@ -1,7 +1,8 @@
 "use client";
 
-import type { AssetSummary, AssetType } from "types/assets";
+import type { AssetSummary } from "types/assets";
 import { getComplianceStatus } from "utils/compliance";
+import { ASSET_TYPE_LABELS } from "utils/assets";
 import AssetDescription from "./AssetDescription";
 import ButtonLink from "./ButtonLink";
 import ComplianceBadge from "./ComplianceBadge";
@@ -13,12 +14,6 @@ type AssetCardProps = Readonly<{
   isSelected: boolean;
   onToggleSelect: (id: string) => void;
 }>;
-
-const ASSET_TYPE_LABELS: Record<AssetType, string> = {
-  TRUCK: "Truck",
-  TRAILER: "Trailer",
-  HEAVY_EQUIPMENT: "Heavy Equipment",
-};
 
 export const AssetCard = ({
   asset,

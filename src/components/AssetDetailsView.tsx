@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import { getAssetDetailsById } from "server/db/assets";
 import { ASSET_TYPE_LABELS } from "utils/assets";
-import AssetDetailsDescription from "./AssetDetailsDescription";
-import ButtonLink from "./ButtonLink";
-import ComplianceRecordCard from "./ComplianceRecordCard";
+import AssetDetailsDescription from "components/AssetDetailsDescription";
+import ButtonLink from "components/ButtonLink";
+import ComplianceRecordGrid from "components/ComplianceRecordGrid";
 
 import styles from "./AssetDetailsView.module.css";
 
@@ -40,21 +40,10 @@ const AssetDetailsView = async ({ params }: AssetDetailsViewProps) => {
         aria-labelledby="records-heading"
       >
         <h2 id="records-heading">Compliance Records</h2>
-        {asset.records.length === 0 ? (
-          <p className={styles.emptyState}>
-            No compliance records found for this asset.
-          </p>
-        ) : (
-          <div className={styles.recordsGrid}>
-            {asset.records.map((record) => (
-              <ComplianceRecordCard key={record.id} record={record} />
-            ))}
-          </div>
-        )}
+        <ComplianceRecordGrid records={asset.records} />
       </section>
     </>
   );
 };
 
 export default AssetDetailsView;
-

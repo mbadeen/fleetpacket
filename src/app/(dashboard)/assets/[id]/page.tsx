@@ -1,8 +1,7 @@
 import { Suspense } from "react";
-import ButtonLink from "components/ButtonLink";
 import AssetDetailsView from "components/AssetDetailsView";
-
-import styles from "components/AssetDetailsView.module.css";
+import CardSkeletonGrid from "components/CardSkeletonGrid";
+import HeaderSkeleton from "components/HeaderSkeleton";
 
 type AssetDetailPageProps = Readonly<{
   params: Promise<{ id: string }>;
@@ -11,12 +10,10 @@ type AssetDetailPageProps = Readonly<{
 const AssetDetailPage = ({ params }: AssetDetailPageProps) => (
   <Suspense
     fallback={
-      <header className={styles.header}>
-        <p>Loading asset details...</p>
-        <ButtonLink href="/assets" variant="secondary">
-          Back to Assets
-        </ButtonLink>
-      </header>
+      <>
+        <HeaderSkeleton />
+        <CardSkeletonGrid count={3} ariaLabel="Loading compliance records" />
+      </>
     }
   >
     <AssetDetailsView params={params} />

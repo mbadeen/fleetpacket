@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { AssetSummary } from "types/assets";
 import AssetCard from "./AssetCard";
 import BulkActionBar from "./BulkActionBar";
-import NoAssetsMemo from "./NoAssetsMemo";
+import EmptyState from "./EmptyState";
 
 import styles from "./AssetGrid.module.css";
 
@@ -49,7 +49,10 @@ const AssetGrid = ({ assets }: AssetGridProps) => {
       />
     </>
   ) : (
-    <NoAssetsMemo />
+    <EmptyState
+      title="No equipment added yet"
+      message="Add your first truck, trailer, or heavy machine to start tracking compliance."
+    />
   );
 };
 

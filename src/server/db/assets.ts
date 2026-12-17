@@ -101,7 +101,7 @@ export const getAssetDetailsById = async (
     LEFT JOIN compliance_records cr
         ON cr.asset_id = a.id
        AND cr.status = 'ACTIVE'
-    WHERE a.id = $1
+    WHERE a.id::text = $1
       AND a.is_active = TRUE
     GROUP BY a.id;
   `;
@@ -109,4 +109,3 @@ export const getAssetDetailsById = async (
   const { rows } = await pool.query<AssetDetail>(query, [assetId]);
   return rows[0] ?? null;
 };
-

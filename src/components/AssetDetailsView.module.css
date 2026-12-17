@@ -13,23 +13,12 @@
 
 .recordsSection {
   display: grid;
-  gap: 1rem;
+  gap: 1.5rem;
   padding-top: 1.5rem;
 }
 
-.recordsGrid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-}
-
-.emptyState {
-  color: var(--text-muted);
-  font-size: 0.875rem;
-}
-
-/* @media (min-width: 600px) {
+@media (min-width: 600px) {
   .header {
     padding-bottom: 2rem;
   }
-} */
+}
