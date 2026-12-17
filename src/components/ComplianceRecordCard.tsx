@@ -1,5 +1,8 @@
-import type { ComplianceRecord } from "types/assets";
-import { getComplianceStatus } from "utils/compliance";
+import type { ComplianceRecord } from "types/compliance";
+import {
+  getComplianceStatus,
+  RECORD_CATEGORY_LABELS,
+} from "utils/compliance";
 import ButtonLink from "components/ButtonLink";
 import ComplianceBadge from "components/ComplianceBadge";
 
@@ -33,7 +36,9 @@ const ComplianceRecordCard = ({ record }: ComplianceRecordCardProps) => {
       <header className={styles.header}>
         <div>
           <h3>{record.title}</h3>
-          <p className={styles.category}>{record.record_category}</p>
+          <p className={styles.category}>
+            {RECORD_CATEGORY_LABELS[record.record_category]}
+          </p>
         </div>
         <ComplianceBadge status={complianceStatus} />
       </header>

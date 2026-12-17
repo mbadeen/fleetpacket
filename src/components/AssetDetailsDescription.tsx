@@ -1,5 +1,5 @@
 import type { AssetDetail } from "types/assets";
-
+import { OWNERSHIP_TYPE_LABELS } from "utils/assets";
 import styles from "./AssetDetailsDescription.module.css";
 
 type AssetDetailsDescriptionProps = Readonly<{
@@ -13,11 +13,11 @@ type AssetDetailsDescriptionProps = Readonly<{
     | "plate_state"
     | "is_over_10k_lbs"
     | "is_interstate"
-    | "is_leased_or_financed"
+    | "ownership_type"
   >;
 }>;
 
-const AssetDetailDescription = ({ asset }: AssetDetailsDescriptionProps) => {
+const AssetDetailsDescription = ({ asset }: AssetDetailsDescriptionProps) => {
   const details = [
     { label: "Year", value: asset.year ?? "—" },
     { label: "Make", value: asset.make || "—" },
@@ -28,8 +28,8 @@ const AssetDetailDescription = ({ asset }: AssetDetailsDescriptionProps) => {
     { label: "Over 10,000 lbs", value: asset.is_over_10k_lbs ? "Yes" : "No" },
     { label: "Interstate", value: asset.is_interstate ? "Yes" : "No" },
     {
-      label: "Leased or Financed",
-      value: asset.is_leased_or_financed ? "Yes" : "No",
+      label: "Ownership Type",
+      value: OWNERSHIP_TYPE_LABELS[asset.ownership_type],
     },
   ];
 
@@ -45,4 +45,4 @@ const AssetDetailDescription = ({ asset }: AssetDetailsDescriptionProps) => {
   );
 };
 
-export default AssetDetailDescription;
+export default AssetDetailsDescription;

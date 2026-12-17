@@ -1,4 +1,4 @@
-import type { ComplianceStatus } from "types/assets";
+import type { ComplianceStatus } from "types/compliance";
 
 import styles from "./ComplianceBadge.module.css";
 

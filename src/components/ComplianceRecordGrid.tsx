@@ -1,4 +1,4 @@
-import type { ComplianceRecord } from "types/assets";
+import type { ComplianceRecord } from "types/compliance";
 import ComplianceRecordCard from "components/ComplianceRecordCard";
 import EmptyState from "components/EmptyState";
 

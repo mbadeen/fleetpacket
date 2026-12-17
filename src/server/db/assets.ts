@@ -54,7 +54,7 @@ export const getAssetDetailsById = async (
         a.plate_state,
         a.is_over_10k_lbs,
         a.is_interstate,
-        a.is_leased_or_financed,
+        a.ownership_type,
         a.qr_token,
         COUNT(cr.id)::int AS total_docs,
         COUNT(cr.id) FILTER (

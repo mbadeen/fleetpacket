@@ -1,8 +1,8 @@
+import type { ComplianceRecord } from "types/compliance";
+
 export type AssetType = 'TRUCK' | 'TRAILER' | 'HEAVY_EQUIPMENT';
 
-export type ComplianceStatus = 'COMPLIANT' | 'EXPIRING' | 'OVERDUE';
-
-export type DocStatus = 'ACTIVE' | 'ARCHIVED';
+export type OwnershipType = 'OWNED' | 'LEASED' | 'FINANCED';
 
 export type AssetSummary = Readonly<{
   id: string;
@@ -17,20 +17,6 @@ export type AssetSummary = Readonly<{
   expiring_soon_docs: number;
 }>;
 
-export type ComplianceRecord = Readonly<{
-  id: string;
-  record_category: string;
-  title: string;
-  reference_number: string | null;
-  file_name: string | null;
-  s3_key: string | null;
-  does_not_expire: boolean;
-  expiration_date: string | null;
-  status: DocStatus;
-  is_expired: number;
-  is_expiring_soon: number;
-}>;
-
 export type AssetDetail = Readonly<{
   id: string;
   unit_number: string;
@@ -43,7 +29,7 @@ export type AssetDetail = Readonly<{
   plate_state: string | null;
   is_over_10k_lbs: boolean;
   is_interstate: boolean;
-  is_leased_or_financed: boolean;
+  ownership_type: OwnershipType;
   qr_token: string;
   total_docs: number;
   expired_docs: number;
