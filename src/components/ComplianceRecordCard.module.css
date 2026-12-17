@@ -1,0 +1,56 @@
+.article {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.25rem;
+  display: grid;
+  padding: 1rem;
+  transition: border 0.3s ease, background-color 0.3s ease;
+}
+
+.header {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+}
+
+.category {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.dl {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 0;
+}
+
+.detail {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+}
+
+.dt {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.dd {
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  overflow-wrap: break-word;
+  text-align: right;
+}
+
+
+.footer {
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1rem;
+}

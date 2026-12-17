@@ -1,0 +1,126 @@
+.section,
+.article,
+.titleGroup,
+.body {
+  display: grid;
+}
+
+.section {
+  animation: fadeIn 0.3s ease forwards;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.article,
+.bone {
+  border-radius: 0.25rem;
+}
+
+.article {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 1rem;
+}
+
+.header,
+.footer {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.header {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 1rem;
+}
+
+.titleGroup {
+  flex: 1;
+  gap: 0.5rem;
+}
+
+.body {
+  gap: 0.75rem;
+  padding: 1rem 0;
+}
+
+.footer {
+  align-items: center;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1rem;
+}
+
+.bone {
+  animation: shimmer 1.5s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    var(--bg-subtle) 25%,
+    var(--border-subtle) 50%,
+    var(--bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+}
+
+.row,
+.rowShort,
+.checkbox {
+  height: 1rem;
+}
+
+.title {
+  height: 1.25rem;
+  width: 50%;
+}
+
+.subtitle {
+  height: 0.875rem;
+  width: 70%;
+}
+
+.badge {
+  height: 1.5rem;
+  width: 5.5rem;
+}
+
+.row {
+  width: 85%;
+}
+
+.rowShort {
+  width: 60%;
+}
+
+.checkbox {
+  width: 4.5rem;
+}
+
+.button {
+  height: 2.25rem;
+  width: 6.25rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section,
+  .bone {
+    animation: none;
+  }
+}
