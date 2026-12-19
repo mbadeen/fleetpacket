@@ -1,8 +1,8 @@
+import "styles/main.css";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { ToastProvider } from "contexts/ToastProvider";
-
-import "styles/main.css";
+import ToastViewport from "components/ToastViewport";
 
 const headingFont = localFont({
   src: "../assets/fonts/roboto-slab.ttf",
@@ -29,7 +29,10 @@ const RootLayout = ({ children }: RootLayoutProps) => {
   return (
     <html lang="en-US" className={`${headingFont.variable} ${bodyFont.variable}`}>
       <body>
-        <ToastProvider>{children}</ToastProvider>
+        <ToastProvider>
+          {children}
+          <ToastViewport />
+        </ToastProvider>
       </body>
     </html>
   );
