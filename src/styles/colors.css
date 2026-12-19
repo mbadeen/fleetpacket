@@ -14,6 +14,9 @@
   --status-expiring-bg: #fffbeb;
   --status-expiring-border: #fde68a;
   --status-expiring-text: #92400e;
+  --status-info-bg: #eff6ff;
+  --status-info-border: #bfdbfe;
+  --status-info-text: #1e40af;
   --status-valid-bg: #ecfdf5;
   --status-valid-border: #a7f3d0;
   --status-valid-text: #065f46;

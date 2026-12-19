@@ -1,22 +1,24 @@
-import 'styles/main.css';
-import type { Metadata } from 'next';
-import localFont from 'next/font/local';
+import type { Metadata } from "next";
+import localFont from "next/font/local";
+import { ToastProvider } from "contexts/ToastProvider";
+
+import "styles/main.css";
 
 const headingFont = localFont({
-  src: '../assets/fonts/roboto-slab.ttf',
-  variable: '--headings-font',
-  display: 'swap',
+  src: "../assets/fonts/roboto-slab.ttf",
+  variable: "--headings-font",
+  display: "swap",
 });
 
 const bodyFont = localFont({
-  src: '../assets/fonts/inter.ttf',
-  variable: '--body-font',
-  display: 'swap',
+  src: "../assets/fonts/inter.ttf",
+  variable: "--body-font",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: 'FleetPacket',
-  description: 'Digital compliance binder for commercial fleets',
+  title: "FleetPacket",
+  description: "Digital compliance binder for commercial fleets",
 };
 
 type RootLayoutProps = Readonly<{
@@ -26,7 +28,9 @@ type RootLayoutProps = Readonly<{
 const RootLayout = ({ children }: RootLayoutProps) => {
   return (
     <html lang="en-US" className={`${headingFont.variable} ${bodyFont.variable}`}>
-      <body>{children}</body>
+      <body>
+        <ToastProvider>{children}</ToastProvider>
+      </body>
     </html>
   );
 };
