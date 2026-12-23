@@ -34,5 +34,21 @@ export type AssetDetail = Readonly<{
   total_docs: number;
   expired_docs: number;
   expiring_soon_docs: number;
-  records: readonly ComplianceRecord[];
+  records: ComplianceRecord[];
+}>;
+
+
+export type NewAssetInput = Readonly<{
+  company_id: string;
+  unit_number: string;
+  asset_type: AssetType;
+  year: number | null;
+  make: string | null;
+  model: string | null;
+  vin: string | null;
+  license_plate: string | null;
+  plate_state: string | null;
+  is_over_10k_lbs: boolean;
+  is_interstate: boolean;
+  ownership_type: OwnershipType;
 }>;

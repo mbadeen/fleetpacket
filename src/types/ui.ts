@@ -8,3 +8,12 @@ export type Toast = Readonly<{
   message: string;
   isClosing?: boolean;
 }>;
+
+export type SelectOption = Readonly<{
+  value: string;
+  label: string;
+}>;
+
+export type OptionsInput =
+  | readonly SelectOption[]
+  | Readonly<Record<string, string>>;

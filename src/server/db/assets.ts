@@ -1,6 +1,7 @@
 import 'server-only';
 import pool from 'server/db';
-import type { AssetDetail, AssetSummary } from 'types/assets';
+import type { AssetDetail, AssetSummary, NewAssetInput } from "types/assets";
+
 
 export const getAssetsWithComplianceSummary = async (
   companyId: string
@@ -108,4 +109,49 @@ export const getAssetDetailsById = async (
 
   const { rows } = await pool.query<AssetDetail>(query, [assetId]);
   return rows[0] ?? null;
+};
+
+export const insertAsset = async (
+  input: NewAssetInput
+): Promise<{ id: string }> => {
+  const qrToken = `qr_${crypto.randomUUID()}`;
+
+  const query = `
+    INSERT INTO assets (
+      company_id,
+      unit_number,
+      asset_type,
+      year,
+      make,
+      model,
+      vin,
+      license_plate,
+      plate_state,
+      is_over_10k_lbs,
+      is_interstate,
+      ownership_type,
+      qr_token
+    )
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+    RETURNING id;
+  `;
+
+  const values = [
+    input.company_id,
+    input.unit_number,
+    input.asset_type,
+    input.year,
+    input.make,
+    input.model,
+    input.vin,
+    input.license_plate,
+    input.plate_state,
+    input.is_over_10k_lbs,
+    input.is_interstate,
+    input.ownership_type,
+    qrToken,
+  ];
+
+  const { rows } = await pool.query<{ id: string }>(query, values);
+  return rows[0];
 };
