@@ -12,7 +12,7 @@ CREATE TABLE assets (
     license_plate VARCHAR(32),
     plate_state VARCHAR(10) DEFAULT 'MI',
 
-    is_over_10k_lbs BOOLEAN NOT NULL DEFAULT TRUE,
+    is_over_10k_lbs BOOLEAN NOT NULL DEFAULT FALSE,
     is_interstate BOOLEAN NOT NULL DEFAULT FALSE,
     ownership_type ownership_type NOT NULL DEFAULT 'OWNED',
 

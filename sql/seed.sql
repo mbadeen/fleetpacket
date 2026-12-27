@@ -18,7 +18,7 @@ DECLARE
     v_deere_333g UUID := '33333333-3333-3333-3333-333333333312';
     v_komatsu_01 UUID := '33333333-3333-3333-3333-333333333313';
     v_share_id   UUID := '44444444-4444-4444-4444-444444444401';
-    
+
 BEGIN
     -- 1. Company Profile
     INSERT INTO companies (id, name, industry_type, phone_number, contact_email, address_line1, city, state, zip_code, plan_tier)
@@ -47,44 +47,43 @@ BEGIN
         (v_trailer_21, v_company_id, 'Trailer #T-21', 'TRAILER', 2023, 'Trail King', 'TK110HDG Lowboy', '1TKC05338PM084712', 'C-88512', 'MI', TRUE, TRUE, 'FINANCED', 'qr_trailer21_live_token'),
         (v_deere_333g, v_company_id, 'Skid Steer #SS-02', 'HEAVY_EQUIPMENT', 2022, 'John Deere', '333G Compact Track', '1T0333GMANJ394810', NULL, NULL, FALSE, FALSE, 'OWNED', 'qr_ss02_live_token'),
         (v_komatsu_01, v_company_id, 'Loader #WL-01', 'HEAVY_EQUIPMENT', 2021, 'Komatsu', 'WA320-8 Wheel Loader', 'KMTWA129CM0084920', NULL, NULL, TRUE, FALSE, 'FINANCED', 'qr_wl01_live_token');
-    
     -- 4. Company-Level Compliance Records
     INSERT INTO compliance_records (company_id, scope, asset_id, record_category, title, reference_number, s3_key, file_name, does_not_expire, expiration_date, status, uploaded_by)
     VALUES
-        (v_company_id, 'COMPANY', NULL, 'USDOT_AUTH', 'USDOT Operating Authority', '3489210', 'companies/11111111-1111-1111-1111-111111111111/usdot_cert.pdf', 'usdot_authority.pdf', TRUE, NULL, 'ACTIVE', v_owner_id),
-        (v_company_id, 'COMPANY', NULL, 'MC_AUTH', 'FMCSA MC For-Hire Authority', 'MC-1194820', NULL, NULL, TRUE, NULL, 'ACTIVE', v_owner_id),
-        (v_company_id, 'COMPANY', NULL, 'AUTO_COI', 'Commercial Auto & MI No-Fault COI', 'POL-8849201', 'companies/11111111-1111-1111-1111-111111111111/coi_2026.pdf', 'gl_auto_coi_2026.pdf', FALSE, CURRENT_DATE + INTERVAL '185 days', 'ACTIVE', v_admin_id),
+        (v_company_id, 'COMPANY', NULL, 'USDOT_AUTHORITY', 'USDOT Operating Authority', '3489210', 'companies/11111111-1111-1111-1111-111111111111/usdot_cert.pdf', 'usdot_authority.pdf', TRUE, NULL, 'ACTIVE', v_owner_id),
+        (v_company_id, 'COMPANY', NULL, 'MC_AUTHORITY', 'FMCSA MC For-Hire Authority', 'MC-1194820', NULL, NULL, TRUE, NULL, 'ACTIVE', v_owner_id),
+        (v_company_id, 'COMPANY', NULL, 'COMMERCIAL_AUTO_COI', 'Commercial Auto & MI No-Fault COI', 'POL-8849201', 'companies/11111111-1111-1111-1111-111111111111/coi_2026.pdf', 'gl_auto_coi_2026.pdf', FALSE, CURRENT_DATE + INTERVAL '185 days', 'ACTIVE', v_admin_id),
         (v_company_id, 'COMPANY', NULL, 'W9_FORM', 'Signed Company W-9 (2026)', NULL, 'companies/11111111-1111-1111-1111-111111111111/w9_2026.pdf', 'great_lakes_w9.pdf', TRUE, NULL, 'ACTIVE', v_admin_id);
 
     -- 5. Asset-Level Compliance Records
     INSERT INTO compliance_records (company_id, scope, asset_id, record_category, title, reference_number, s3_key, file_name, does_not_expire, expiration_date, status, uploaded_by)
     VALUES
         (v_company_id, 'ASSET', v_truck_101, 'REGISTRATION', 'Michigan Commercial Plate Registration', 'RB-4921', 'assets/101/reg_2026.pdf', 'reg_truck101.pdf', FALSE, CURRENT_DATE + INTERVAL '240 days', 'ACTIVE', v_admin_id),
-        (v_company_id, 'ASSET', v_truck_101, 'ANNUAL_DOT', 'Annual DOT Safety Inspection', 'DOT-2026-101', 'assets/101/dot_2026.pdf', 'dot_insp_101.pdf', FALSE, CURRENT_DATE + INTERVAL '210 days', 'ACTIVE', v_admin_id),
+        (v_company_id, 'ASSET', v_truck_101, 'ANNUAL_DOT_INSPECTION', 'Annual DOT Safety Inspection', 'DOT-2026-101', 'assets/101/dot_2026.pdf', 'dot_insp_101.pdf', FALSE, CURRENT_DATE + INTERVAL '210 days', 'ACTIVE', v_admin_id),
         (v_company_id, 'ASSET', v_truck_104, 'REGISTRATION', 'Michigan Apportioned IRP Cab Card', 'IRP-8810', 'assets/104/irp_2026.pdf', 'irp_cab_card_104.pdf', FALSE, CURRENT_DATE + INTERVAL '150 days', 'ACTIVE', v_admin_id),
-        (v_company_id, 'ASSET', v_truck_104, 'ANNUAL_DOT', 'Annual DOT Safety Inspection', 'DOT-2026-104', 'assets/104/dot_2026.pdf', 'dot_insp_104.pdf', FALSE, CURRENT_DATE + INTERVAL '12 days', 'ACTIVE', v_staff_id),
-        (v_company_id, 'ASSET', v_truck_104, 'ANNUAL_DOT', 'Annual DOT Safety Inspection (2025)', 'DOT-2025-104', 'assets/104/dot_2025.pdf', 'dot_insp_104_old.pdf', FALSE, CURRENT_DATE - INTERVAL '353 days', 'ARCHIVED', v_admin_id),
+        (v_company_id, 'ASSET', v_truck_104, 'ANNUAL_DOT_INSPECTION', 'Annual DOT Safety Inspection', 'DOT-2026-104', 'assets/104/dot_2026.pdf', 'dot_insp_104.pdf', FALSE, CURRENT_DATE + INTERVAL '12 days', 'ACTIVE', v_staff_id),
+        (v_company_id, 'ASSET', v_truck_104, 'ANNUAL_DOT_INSPECTION', 'Annual DOT Safety Inspection (2025)', 'DOT-2025-104', 'assets/104/dot_2025.pdf', 'dot_insp_104_old.pdf', FALSE, CURRENT_DATE - INTERVAL '353 days', 'ARCHIVED', v_admin_id),
         (v_company_id, 'ASSET', v_trailer_12, 'REGISTRATION', 'Michigan Trailer Plate Registration', 'C-99102', 'assets/t12/reg_2025.pdf', 'trailer_t12_reg.pdf', FALSE, CURRENT_DATE - INTERVAL '5 days', 'ACTIVE', v_staff_id),
         (v_company_id, 'ASSET', v_cat_320, 'LIENHOLDER_COI', 'Cat Financial Loss Payee Insurance', 'CAT-LP-991', 'assets/ex04/cat_coi.pdf', 'cat_financial_coi.pdf', FALSE, CURRENT_DATE + INTERVAL '185 days', 'ACTIVE', v_admin_id),
-        (v_company_id, 'ASSET', v_cat_320, 'OWNERSHIP', 'Equipment Bill of Sale & Serial Cert', NULL, 'assets/ex04/bill_of_sale.pdf', 'cat320_bill_of_sale.pdf', TRUE, NULL, 'ACTIVE', v_owner_id),
+        (v_company_id, 'ASSET', v_cat_320, 'OWNERSHIP_TITLE', 'Equipment Bill of Sale & Serial Cert', NULL, 'assets/ex04/bill_of_sale.pdf', 'cat320_bill_of_sale.pdf', TRUE, NULL, 'ACTIVE', v_owner_id),
         (v_company_id, 'ASSET', v_truck_105, 'REGISTRATION', 'Michigan Commercial Plate Registration', 'RB-5102', 'assets/105/reg_2026.pdf', 'reg_truck105.pdf', FALSE, CURRENT_DATE + INTERVAL '260 days', 'ACTIVE', v_admin_id),
-        (v_company_id, 'ASSET', v_truck_105, 'ANNUAL_DOT', 'Annual DOT Safety Inspection', 'DOT-2026-105', 'assets/105/dot_2026.pdf', 'dot_insp_105.pdf', FALSE, CURRENT_DATE + INTERVAL '190 days', 'ACTIVE', v_admin_id),
+        (v_company_id, 'ASSET', v_truck_105, 'ANNUAL_DOT_INSPECTION', 'Annual DOT Safety Inspection', 'DOT-2026-105', 'assets/105/dot_2026.pdf', 'dot_insp_105.pdf', FALSE, CURRENT_DATE + INTERVAL '190 days', 'ACTIVE', v_admin_id),
         (v_company_id, 'ASSET', v_truck_105, 'LIENHOLDER_COI', 'PACCAR Financial Loss Payee COI', 'PAC-COI-105', 'assets/105/paccar_coi.pdf', 'paccar_coi_105.pdf', FALSE, CURRENT_DATE + INTERVAL '185 days', 'ACTIVE', v_admin_id),
         (v_company_id, 'ASSET', v_truck_108, 'REGISTRATION', 'Michigan Apportioned IRP Cab Card', 'IRP-6319', 'assets/108/irp_2026.pdf', 'irp_cab_card_108.pdf', FALSE, CURRENT_DATE + INTERVAL '6 days', 'ACTIVE', v_admin_id),
-        (v_company_id, 'ASSET', v_truck_108, 'ANNUAL_DOT', 'Annual DOT Safety Inspection', 'DOT-2026-108', 'assets/108/dot_2026.pdf', 'dot_insp_108.pdf', FALSE, CURRENT_DATE + INTERVAL '175 days', 'ACTIVE', v_staff_id),
+        (v_company_id, 'ASSET', v_truck_108, 'ANNUAL_DOT_INSPECTION', 'Annual DOT Safety Inspection', 'DOT-2026-108', 'assets/108/dot_2026.pdf', 'dot_insp_108.pdf', FALSE, CURRENT_DATE + INTERVAL '175 days', 'ACTIVE', v_staff_id),
         (v_company_id, 'ASSET', v_truck_112, 'REGISTRATION', 'Michigan Commercial Plate Registration', 'RB-7740', 'assets/112/reg_2026.pdf', 'reg_truck112.pdf', FALSE, CURRENT_DATE + INTERVAL '310 days', 'ACTIVE', v_admin_id),
         (v_company_id, 'ASSET', v_truck_112, 'LIENHOLDER_COI', 'Ford Credit Commercial Lease COI', 'FC-COI-112', 'assets/112/ford_coi.pdf', 'ford_credit_coi_112.pdf', FALSE, CURRENT_DATE + INTERVAL '185 days', 'ACTIVE', v_admin_id),
         (v_company_id, 'ASSET', v_truck_115, 'REGISTRATION', 'Michigan Apportioned IRP Cab Card', 'IRP-2094', 'assets/115/irp_2026.pdf', 'irp_cab_card_115.pdf', FALSE, CURRENT_DATE + INTERVAL '22 days', 'ACTIVE', v_admin_id),
-        (v_company_id, 'ASSET', v_truck_115, 'ANNUAL_DOT', 'Annual DOT Safety Inspection', 'DOT-2025-115', 'assets/115/dot_2025.pdf', 'dot_insp_115.pdf', FALSE, CURRENT_DATE - INTERVAL '14 days', 'ACTIVE', v_staff_id),
+        (v_company_id, 'ASSET', v_truck_115, 'ANNUAL_DOT_INSPECTION', 'Annual DOT Safety Inspection', 'DOT-2025-115', 'assets/115/dot_2025.pdf', 'dot_insp_115.pdf', FALSE, CURRENT_DATE - INTERVAL '14 days', 'ACTIVE', v_staff_id),
         (v_company_id, 'ASSET', v_trailer_15, 'REGISTRATION', 'Michigan Permanent Trailer Registration', 'C-44210', 'assets/t15/reg_perm.pdf', 'trailer_t15_reg.pdf', TRUE, NULL, 'ACTIVE', v_admin_id),
-        (v_company_id, 'ASSET', v_trailer_15, 'ANNUAL_DOT', 'Annual DOT Trailer Inspection', 'DOT-2026-T15', 'assets/t15/dot_2026.pdf', 'dot_insp_t15.pdf', FALSE, CURRENT_DATE + INTERVAL '27 days', 'ACTIVE', v_staff_id),
+        (v_company_id, 'ASSET', v_trailer_15, 'ANNUAL_DOT_INSPECTION', 'Annual DOT Trailer Inspection', 'DOT-2026-T15', 'assets/t15/dot_2026.pdf', 'dot_insp_t15.pdf', FALSE, CURRENT_DATE + INTERVAL '27 days', 'ACTIVE', v_staff_id),
         (v_company_id, 'ASSET', v_trailer_18, 'REGISTRATION', 'Michigan Trailer Plate Registration', 'C-71839', 'assets/t18/reg_2025.pdf', 'trailer_t18_reg.pdf', FALSE, CURRENT_DATE - INTERVAL '41 days', 'ACTIVE', v_staff_id),
         (v_company_id, 'ASSET', v_trailer_21, 'REGISTRATION', 'Michigan Permanent Trailer Registration', 'C-88512', 'assets/t21/reg_perm.pdf', 'trailer_t21_reg.pdf', TRUE, NULL, 'ACTIVE', v_admin_id),
-        (v_company_id, 'ASSET', v_trailer_21, 'ANNUAL_DOT', 'Annual DOT Trailer Inspection', 'DOT-2026-T21', 'assets/t21/dot_2026.pdf', 'dot_insp_t21.pdf', FALSE, CURRENT_DATE + INTERVAL '290 days', 'ACTIVE', v_admin_id),
+        (v_company_id, 'ASSET', v_trailer_21, 'ANNUAL_DOT_INSPECTION', 'Annual DOT Trailer Inspection', 'DOT-2026-T21', 'assets/t21/dot_2026.pdf', 'dot_insp_t21.pdf', FALSE, CURRENT_DATE + INTERVAL '290 days', 'ACTIVE', v_admin_id),
         (v_company_id, 'ASSET', v_trailer_21, 'LIENHOLDER_COI', 'Commercial Trailer Equipment COI', 'TK-COI-T21', 'assets/t21/tk_coi.pdf', 'trail_king_coi_t21.pdf', FALSE, CURRENT_DATE + INTERVAL '185 days', 'ACTIVE', v_admin_id),
-        (v_company_id, 'ASSET', v_deere_333g, 'OWNERSHIP', 'John Deere Bill of Sale & Serial Cert', NULL, 'assets/ss02/bill_of_sale.pdf', 'deere333g_bill_of_sale.pdf', TRUE, NULL, 'ACTIVE', v_owner_id),
+        (v_company_id, 'ASSET', v_deere_333g, 'OWNERSHIP_TITLE', 'John Deere Bill of Sale & Serial Cert', NULL, 'assets/ss02/bill_of_sale.pdf', 'deere333g_bill_of_sale.pdf', TRUE, NULL, 'ACTIVE', v_owner_id),
         (v_company_id, 'ASSET', v_komatsu_01, 'LIENHOLDER_COI', 'Komatsu Financial Loss Payee Insurance', 'KMT-LP-402', 'assets/wl01/komatsu_coi.pdf', 'komatsu_financial_coi.pdf', FALSE, CURRENT_DATE + INTERVAL '185 days', 'ACTIVE', v_admin_id),
-        (v_company_id, 'ASSET', v_komatsu_01, 'OWNERSHIP', 'Equipment Purchase Agreement & Serial Cert', NULL, 'assets/wl01/bill_of_sale.pdf', 'komatsu_wa320_ownership.pdf', TRUE, NULL, 'ACTIVE', v_owner_id);
+        (v_company_id, 'ASSET', v_komatsu_01, 'OWNERSHIP_TITLE', 'Equipment Purchase Agreement & Serial Cert', NULL, 'assets/wl01/bill_of_sale.pdf', 'komatsu_wa320_ownership.pdf', TRUE, NULL, 'ACTIVE', v_owner_id);
 
     -- 6. Sample Audit Share Link
     INSERT INTO share_links (id, company_id, share_token, recipient_label, include_company_docs, expires_at, created_by)

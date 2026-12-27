@@ -1,0 +1,23 @@
+.fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.legend {
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding-bottom: 1.5rem;
+}
+
+.options {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.error {
+  color: var(--status-expired-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+}

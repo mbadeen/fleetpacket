@@ -1,16 +1,28 @@
-export type ComplianceStatus = 'COMPLIANT' | 'EXPIRING' | 'OVERDUE';
+export type ComplianceStatus = "COMPLIANT" | "EXPIRING" | "OVERDUE";
 
-export type DocStatus = 'ACTIVE' | 'ARCHIVED';
+export type DocStatus = "ACTIVE" | "ARCHIVED";
 
-export type RecordCategory =
-  | 'USDOT_AUTH'
-  | 'MC_AUTH'
-  | 'AUTO_COI'
-  | 'W9_FORM'
-  | 'REGISTRATION'
-  | 'ANNUAL_DOT'
-  | 'LIENHOLDER_COI'
-  | 'OWNERSHIP';
+export type CompanyRecordCategory =
+  | "USDOT_AUTHORITY"
+  | "MC_AUTHORITY"
+  | "COMMERCIAL_AUTO_COI"
+  | "W9_FORM"
+  | "IFTA_LICENSE"
+  | "IRP_CREDENTIALS"
+  | "OTHER";
+
+export type AssetRecordCategory =
+  | "REGISTRATION"
+  | "ANNUAL_DOT_INSPECTION"
+  | "FORM_2290_HVUT"
+  | "LIENHOLDER_COI"
+  | "OWNERSHIP_TITLE"
+  | "OVERSIZE_OVERWEIGHT_PERMIT"
+  | "MUNICIPAL_OPERATING_PERMIT"
+  | "FIRE_SAFETY_INSPECTION"
+  | "OTHER";
+
+export type RecordCategory = CompanyRecordCategory | AssetRecordCategory;
 
 export type ComplianceRecord = Readonly<{
   id: string;

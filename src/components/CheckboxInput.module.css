@@ -1,0 +1,29 @@
+.wrapper {
+  align-items: flex-start;
+  cursor: pointer;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.checkbox {
+  accent-color: var(--brand-primary);
+  cursor: pointer;
+  height: 1rem;
+  margin-top: 0.25rem;
+  width: 1rem;
+}
+
+.text {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.label {
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+.description {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}

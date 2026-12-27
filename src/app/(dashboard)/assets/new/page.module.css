@@ -1,0 +1,13 @@
+.header {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+}
+
+@media (min-width: 600px) {
+  .header {
+    padding-bottom: 2rem;
+  }
+}

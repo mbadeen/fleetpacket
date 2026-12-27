@@ -1,0 +1,52 @@
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.label {
+  color: var(--text-primary);
+  display: grid;
+  font-size: 0.875rem;
+  font-weight: 500;
+  gap: 0.25rem;
+}
+
+.required {
+  color: var(--status-expired-text);
+  margin-left: 0.25rem;
+}
+
+.input {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.25rem;
+  color: var(--text-primary);
+  font-family: var(--body-font);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  padding: 0.5rem 0.75rem;
+  transition: border-color 0.3s ease;
+  width: 100%;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.65;
+}
+
+.input:focus {
+  border-color: var(--color-focus);
+  outline: 2px solid var(--color-focus);
+  outline-offset: -1px;
+}
+
+.inputInvalid {
+  border-color: var(--status-expired-border);
+}
+
+.error {
+  color: var(--status-expired-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
