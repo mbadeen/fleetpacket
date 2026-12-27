@@ -123,10 +123,7 @@ const AddComplianceRecordForm = ({
     return result;
   };
 
-  const [, formAction, isPending] = useActionState(
-    handleAction,
-    INITIAL_STATE,
-  );
+  const [, formAction, isPending] = useActionState(handleAction, INITIAL_STATE);
 
   return (
     <form
@@ -184,16 +181,16 @@ const AddComplianceRecordForm = ({
             />
           </div>
           <div className={formStyles.fullWidth}>
-  <FileInput
-    id="file"
-    name="file"
-    label="Document File (PDF or Photo)"
-    accept="application/pdf,image/jpeg,image/png,image/webp"
-    hint="Optional. Accepted formats: PDF, JPG, PNG, or WebP up to 10 MB."
-    onChange={handleFieldChange}
-    error={fieldErrors?.file}
-  />
-</div>
+            <FileInput
+              id="file"
+              name="file"
+              label="Document File (PDF or Photo)"
+              accept="application/pdf,image/jpeg,image/png,image/webp"
+              hint="Optional. Accepted formats: PDF, JPG, PNG, or WebP up to 10 MB."
+              onChange={handleFieldChange}
+              error={fieldErrors?.file}
+            />
+          </div>
         </div>
       </section>
       <section className={formStyles.section}>
