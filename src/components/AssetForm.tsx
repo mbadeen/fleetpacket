@@ -2,10 +2,12 @@
 
 import { useActionState, useState, type ChangeEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  createAssetAction,
-  type CreateAssetActionState,
-} from "server/actions/assets";
+import { createAssetAction } from "server/actions/assets";
+import type {
+  AssetFieldErrors,
+  CreateAssetActionState,
+} from "types/assets";
+
 import { ASSET_TYPE_LABELS, OWNERSHIP_TYPE_LABELS } from "utils/assets";
 import { useToast } from "hooks/useToast";
 import Button from "components/Button";
@@ -35,8 +37,6 @@ type AssetFormValues = Readonly<{
   ownership_type: string;
 }>;
 
-type AssetFieldErrors = CreateAssetActionState["fieldErrors"];
-
 const INITIAL_FORM_VALUES: AssetFormValues = {
   unit_number: "",
   asset_type: "",
@@ -64,7 +64,9 @@ const AssetForm = ({ companyId }: AssetFormProps) => {
   const [prevPathname, setPrevPathname] = useState(pathname);
   const [formValues, setFormValues] =
     useState<AssetFormValues>(INITIAL_FORM_VALUES);
-  const [fieldErrors, setFieldErrors] = useState<AssetFieldErrors>(undefined);
+  const [fieldErrors, setFieldErrors] = useState<AssetFieldErrors | undefined>(
+  undefined,
+);
 
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);

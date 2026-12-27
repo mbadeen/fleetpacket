@@ -1,8 +1,9 @@
+import type { ActionState } from "types/ui";
 import type { ComplianceRecord } from "types/compliance";
 
-export type AssetType = 'TRUCK' | 'TRAILER' | 'HEAVY_EQUIPMENT';
+export type AssetType = "TRUCK" | "TRAILER" | "HEAVY_EQUIPMENT";
 
-export type OwnershipType = 'OWNED' | 'LEASED' | 'FINANCED';
+export type OwnershipType = "OWNED" | "LEASED" | "FINANCED";
 
 export type AssetSummary = Readonly<{
   id: string;
@@ -34,9 +35,8 @@ export type AssetDetail = Readonly<{
   total_docs: number;
   expired_docs: number;
   expiring_soon_docs: number;
-  records: ComplianceRecord[];
+  records: readonly ComplianceRecord[];
 }>;
-
 
 export type NewAssetInput = Readonly<{
   company_id: string;
@@ -52,3 +52,16 @@ export type NewAssetInput = Readonly<{
   is_interstate: boolean;
   ownership_type: OwnershipType;
 }>;
+
+export type AssetFieldErrors = Readonly<{
+  unit_number?: string;
+  asset_type?: string;
+  year?: string;
+  plate_state?: string;
+  ownership_type?: string;
+}>;
+
+export type CreateAssetActionState = ActionState<
+  AssetFieldErrors,
+  { readonly assetId?: string }
+>;

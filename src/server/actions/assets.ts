@@ -2,42 +2,16 @@
 
 import { revalidatePath } from "next/cache";
 import { insertAsset } from "server/db/assets";
-import type { AssetType, OwnershipType } from "types/assets";
+import type {
+  AssetType,
+  CreateAssetActionState,
+  OwnershipType,
+} from "types/assets";
+import { ASSET_TYPE_LABELS, OWNERSHIP_TYPE_LABELS } from "utils/assets";
+import { toOptionalString } from "utils/ui";
 
-export type AssetFieldErrors = Readonly<{
-  unit_number?: string;
-  asset_type?: string;
-  year?: string;
-  plate_state?: string;
-  ownership_type?: string;
-}>;
-
-export type CreateAssetActionState = Readonly<{
-  status: "idle" | "success" | "error";
-  message: string;
-  assetId?: string;
-  fieldErrors?: AssetFieldErrors;
-}>;
-
-const VALID_ASSET_TYPES = new Set<AssetType>([
-  "TRUCK",
-  "TRAILER",
-  "HEAVY_EQUIPMENT",
-]);
-
-const VALID_OWNERSHIP_TYPES = new Set<OwnershipType>([
-  "OWNED",
-  "LEASED",
-  "FINANCED",
-]);
-
-const toOptionalString = (value: FormDataEntryValue | null): string | null => {
-  if (typeof value !== "string") {
-    return null;
-  }
-  const trimmed = value.trim();
-  return trimmed.length > 0 ? trimmed : null;
-};
+const VALID_ASSET_TYPES = new Set(Object.keys(ASSET_TYPE_LABELS));
+const VALID_OWNERSHIP_TYPES = new Set(Object.keys(OWNERSHIP_TYPE_LABELS));
 
 export const createAssetAction = async (
   companyId: string,
@@ -71,10 +45,7 @@ export const createAssetAction = async (
     fieldErrors.unit_number = "Unit number is required.";
   }
 
-  if (
-    !assetTypeRaw ||
-    !VALID_ASSET_TYPES.has(assetTypeRaw as AssetType)
-  ) {
+  if (!assetTypeRaw || !VALID_ASSET_TYPES.has(assetTypeRaw)) {
     fieldErrors.asset_type = "Please select a valid asset type.";
   }
 
@@ -93,7 +64,7 @@ export const createAssetAction = async (
     fieldErrors.plate_state = "Use a 2-letter state code (e.g., MI).";
   }
 
-  if (!VALID_OWNERSHIP_TYPES.has(ownershipRaw as OwnershipType)) {
+  if (!VALID_OWNERSHIP_TYPES.has(ownershipRaw)) {
     fieldErrors.ownership_type = "Please select a valid ownership type.";
   }
 

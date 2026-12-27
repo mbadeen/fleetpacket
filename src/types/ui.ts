@@ -17,3 +17,20 @@ export type SelectOption = Readonly<{
 export type OptionsInput =
   | readonly SelectOption[]
   | Readonly<Record<string, string>>;
+
+export type ActionStatus = "idle" | "success" | "error";
+
+export type ActionState<
+  TFieldErrors extends Record<string, string | undefined> = Record<
+    string,
+    string | undefined
+  >,
+  TData extends Record<string, unknown> = Record<string, never>,
+> = Readonly<
+  {
+    status: ActionStatus;
+    message: string;
+    fieldErrors?: TFieldErrors;
+  } & TData
+>;
+
