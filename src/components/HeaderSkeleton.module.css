@@ -42,7 +42,7 @@
   width: 7.5rem;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 768px) {
   .header {
     padding-bottom: 2rem;
   }

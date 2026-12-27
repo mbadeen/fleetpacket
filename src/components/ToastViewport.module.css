@@ -72,7 +72,7 @@
   color: var(--status-info-text);
 }
 
-@media (min-width: 600px) {
+@media (min-width: 768px) {
   .viewport {
     left: auto;
     max-width: 24rem;

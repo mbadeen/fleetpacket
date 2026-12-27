@@ -24,14 +24,14 @@
 }
 
 
-@media (min-width: 600px) {
+@media (min-width: 768px) {
   .dl {
     grid-template-columns: repeat(2, 1fr);
     padding: 1.5rem 0;
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .dl {
     grid-template-columns: repeat(3, 1fr);
   }
