@@ -2,6 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { insertAssetComplianceRecord } from "server/db/compliance";
+import {
+  buildComplianceStorageKey,
+  uploadComplianceFile,
+  validateComplianceFile,
+} from "server/storage";
 import type {
   AssetRecordCategory,
   CreateComplianceRecordActionState,
@@ -28,11 +33,13 @@ export const createAssetComplianceRecordAction = async (
   const notes = toOptionalString(formData.get("notes"));
   const doesNotExpire = formData.get("does_not_expire") === "on";
   const expirationDateRaw = toOptionalString(formData.get("expiration_date"));
+  const fileValidation = validateComplianceFile(formData.get("file"));
 
   const fieldErrors: {
     record_category?: string;
     title?: string;
     notes?: string;
+    file?: string;
     expiration_date?: string;
   } = {};
 
@@ -46,6 +53,10 @@ export const createAssetComplianceRecordAction = async (
 
   if (notes && notes.length > MAX_NOTES_LENGTH) {
     fieldErrors.notes = `Notes must be ${MAX_NOTES_LENGTH} characters or fewer.`;
+  }
+
+  if (fileValidation && !fileValidation.ok) {
+    fieldErrors.file = fileValidation.error;
   }
 
   let parsedExpirationDate: string | null = null;
@@ -67,6 +78,15 @@ export const createAssetComplianceRecordAction = async (
   }
 
   try {
+    let s3Key: string | null = null;
+    let fileName: string | null = null;
+
+    if (fileValidation?.ok) {
+      fileName = fileValidation.file.name;
+      s3Key = buildComplianceStorageKey(companyId, assetId, fileName);
+      await uploadComplianceFile(fileValidation.file, s3Key);
+    }
+
     const created = await insertAssetComplianceRecord({
       company_id: companyId,
       asset_id: assetId,
@@ -74,6 +94,8 @@ export const createAssetComplianceRecordAction = async (
       title: title!,
       reference_number: referenceNumber,
       notes,
+      s3_key: s3Key,
+      file_name: fileName,
       does_not_expire: doesNotExpire,
       expiration_date: parsedExpirationDate,
     });

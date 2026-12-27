@@ -48,12 +48,19 @@ export type NewAssetComplianceRecordInput = Readonly<{
   title: string;
   reference_number: string | null;
   notes: string | null;
+  s3_key: string | null;
+  file_name: string | null;
   does_not_expire: boolean;
   expiration_date: string | null;
 }>;
 
 export type ComplianceRecordFieldErrors = FormFieldErrors<
-  "record_category" | "title" | "reference_number" | "notes" | "expiration_date"
+  | "record_category"
+  | "title"
+  | "reference_number"
+  | "notes"
+  | "file"
+  | "expiration_date"
 >;
 
 export type CreateComplianceRecordActionState = ActionState<

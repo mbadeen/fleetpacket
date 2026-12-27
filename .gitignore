@@ -41,3 +41,5 @@ next-env.d.ts
 # local database backups / dumps (keep schema.sql & seed.sql tracked)
 *.dump
 *.sql.gz
+
+/public/uploads/*

@@ -15,6 +15,7 @@ import CheckboxInput from "components/CheckboxInput";
 import SelectInput from "components/SelectInput";
 import TextAreaInput from "components/TextAreaInput";
 import TextInput from "components/TextInput";
+import FileInput from "components/FileInput";
 
 import formStyles from "components/Form.module.css";
 
@@ -182,9 +183,19 @@ const AddComplianceRecordForm = ({
               error={fieldErrors?.notes}
             />
           </div>
+          <div className={formStyles.fullWidth}>
+  <FileInput
+    id="file"
+    name="file"
+    label="Document File (PDF or Photo)"
+    accept="application/pdf,image/jpeg,image/png,image/webp"
+    hint="Optional. Accepted formats: PDF, JPG, PNG, or WebP up to 10 MB."
+    onChange={handleFieldChange}
+    error={fieldErrors?.file}
+  />
+</div>
         </div>
       </section>
-
       <section className={formStyles.section}>
         <h2>Expiration &amp; Renewal</h2>
         <div className={formStyles.grid}>

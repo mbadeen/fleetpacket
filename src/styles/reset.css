@@ -2,7 +2,7 @@
 *:before,
 *:after {
   box-sizing: border-box;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   margin: 0;
 }
 

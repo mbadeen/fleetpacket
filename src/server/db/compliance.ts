@@ -15,10 +15,12 @@ export const insertAssetComplianceRecord = async (
       title,
       reference_number,
       notes,
+      s3_key,
+      file_name,
       does_not_expire,
       expiration_date
     )
-    VALUES ($1, 'ASSET', $2, $3, $4, $5, $6, $7, $8)
+    VALUES ($1, 'ASSET', $2, $3, $4, $5, $6, $7, $8, $9, $10)
     RETURNING id
     `,
     [
@@ -28,6 +30,8 @@ export const insertAssetComplianceRecord = async (
       input.title,
       input.reference_number,
       input.notes,
+      input.s3_key,
+      input.file_name,
       input.does_not_expire,
       input.expiration_date,
     ],
