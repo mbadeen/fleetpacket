@@ -1,0 +1,95 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { insertAssetComplianceRecord } from "server/db/compliance";
+import type {
+  AssetRecordCategory,
+  CreateComplianceRecordActionState,
+} from "types/compliance";
+import { ASSET_RECORD_CATEGORY_LABELS } from "utils/compliance";
+import { toOptionalString } from "utils/ui";
+
+const VALID_ASSET_CATEGORIES = new Set(
+  Object.keys(ASSET_RECORD_CATEGORY_LABELS),
+);
+
+const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+const MAX_NOTES_LENGTH = 2000;
+
+export const createAssetComplianceRecordAction = async (
+  companyId: string,
+  assetId: string,
+  _prevState: CreateComplianceRecordActionState,
+  formData: FormData,
+): Promise<CreateComplianceRecordActionState> => {
+  const categoryRaw = toOptionalString(formData.get("record_category"));
+  const title = toOptionalString(formData.get("title"));
+  const referenceNumber = toOptionalString(formData.get("reference_number"));
+  const notes = toOptionalString(formData.get("notes"));
+  const doesNotExpire = formData.get("does_not_expire") === "on";
+  const expirationDateRaw = toOptionalString(formData.get("expiration_date"));
+
+  const fieldErrors: {
+    record_category?: string;
+    title?: string;
+    notes?: string;
+    expiration_date?: string;
+  } = {};
+
+  if (!categoryRaw || !VALID_ASSET_CATEGORIES.has(categoryRaw)) {
+    fieldErrors.record_category = "Please select a valid document category.";
+  }
+
+  if (!title) {
+    fieldErrors.title = "Document title is required.";
+  }
+
+  if (notes && notes.length > MAX_NOTES_LENGTH) {
+    fieldErrors.notes = `Notes must be ${MAX_NOTES_LENGTH} characters or fewer.`;
+  }
+
+  let parsedExpirationDate: string | null = null;
+  if (!doesNotExpire) {
+    if (!expirationDateRaw || !ISO_DATE_REGEX.test(expirationDateRaw)) {
+      fieldErrors.expiration_date =
+        "Expiration date is required unless the document does not expire.";
+    } else {
+      parsedExpirationDate = expirationDateRaw;
+    }
+  }
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return {
+      status: "error",
+      message: "Please fix the highlighted fields.",
+      fieldErrors,
+    };
+  }
+
+  try {
+    const created = await insertAssetComplianceRecord({
+      company_id: companyId,
+      asset_id: assetId,
+      record_category: categoryRaw as AssetRecordCategory,
+      title: title!,
+      reference_number: referenceNumber,
+      notes,
+      does_not_expire: doesNotExpire,
+      expiration_date: parsedExpirationDate,
+    });
+
+    revalidatePath(`/assets/${assetId}`);
+    revalidatePath("/assets");
+
+    return {
+      status: "success",
+      message: `${title} added to compliance binder.`,
+      recordId: created.id,
+    };
+  } catch {
+    return {
+      status: "error",
+      message: "Unable to save compliance record. Please try again.",
+    };
+  }
+};

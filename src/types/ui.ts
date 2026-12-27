@@ -18,6 +18,10 @@ export type OptionsInput =
   | readonly SelectOption[]
   | Readonly<Record<string, string>>;
 
+export type FormFieldErrors<TFieldName extends string> = Readonly<
+  Partial<Record<TFieldName, string>>
+>;
+
 export type ActionStatus = "idle" | "success" | "error";
 
 export type ActionState<
@@ -33,4 +37,3 @@ export type ActionState<
     fieldErrors?: TFieldErrors;
   } & TData
 >;
-

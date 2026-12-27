@@ -1,0 +1,38 @@
+.wrapper {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.skeleton {
+  background-color: var(--bg-subtle);
+  border-radius: 0.25rem;
+}
+
+.heading {
+  height: 1.5rem;
+  width: 14rem;
+}
+
+.field {
+  height: 4.5rem;
+  width: 100%;
+}
+
+.button {
+  height: 2.5rem;
+  width: 7rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper {
+    animation: none;
+  }
+}

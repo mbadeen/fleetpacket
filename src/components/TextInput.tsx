@@ -1,12 +1,11 @@
 import type { ChangeEvent } from "react";
-import { useState } from "react";
 import styles from "./FormFields.module.css";
 
 type TextInputProps = Readonly<{
   id: string;
   name: string;
   label: string;
-  type?: "text" | "number";
+  type?: "text" | "number" | "date";
   value: string;
   onChange: (event: ChangeEvent<HTMLInputElement>) => void;
   placeholder?: string;

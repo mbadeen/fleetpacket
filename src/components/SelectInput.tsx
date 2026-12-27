@@ -53,11 +53,7 @@ const SelectInput = ({
           aria-describedby={error ? errorId : undefined}
           className={`${styles.input} ${error ? styles.inputInvalid : ""}`.trim()}
         >
-          {placeholder && (
-            <option value="" disabled={required}>
-              {placeholder}
-            </option>
-          )}
+          {placeholder && <option value="">{placeholder}</option>}
           {normalizedOptions.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
@@ -75,4 +71,3 @@ const SelectInput = ({
 };
 
 export default SelectInput;
-

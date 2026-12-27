@@ -1,3 +1,5 @@
+import type { ActionState, FormFieldErrors } from "types/ui";
+
 export type ComplianceStatus = "COMPLIANT" | "EXPIRING" | "OVERDUE";
 
 export type DocStatus = "ACTIVE" | "ARCHIVED";
@@ -29,6 +31,7 @@ export type ComplianceRecord = Readonly<{
   record_category: RecordCategory;
   title: string;
   reference_number: string | null;
+  notes: string | null;
   file_name: string | null;
   s3_key: string | null;
   does_not_expire: boolean;
@@ -37,3 +40,23 @@ export type ComplianceRecord = Readonly<{
   is_expired: number;
   is_expiring_soon: number;
 }>;
+
+export type NewAssetComplianceRecordInput = Readonly<{
+  company_id: string;
+  asset_id: string;
+  record_category: AssetRecordCategory;
+  title: string;
+  reference_number: string | null;
+  notes: string | null;
+  does_not_expire: boolean;
+  expiration_date: string | null;
+}>;
+
+export type ComplianceRecordFieldErrors = FormFieldErrors<
+  "record_category" | "title" | "reference_number" | "notes" | "expiration_date"
+>;
+
+export type CreateComplianceRecordActionState = ActionState<
+  ComplianceRecordFieldErrors,
+  { readonly recordId?: string }
+>;
