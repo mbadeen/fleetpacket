@@ -1,4 +1,5 @@
 import "server-only";
+import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -69,6 +70,11 @@ export const uploadComplianceFile = async (
 
 export const getComplianceFileUrl = (s3Key: string | null): string | null => {
   if (!s3Key) {
+    return null;
+  }
+
+  const localFilePath = path.join(process.cwd(), "public", "uploads", s3Key);
+  if (!existsSync(localFilePath)) {
     return null;
   }
 

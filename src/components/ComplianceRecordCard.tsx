@@ -1,22 +1,37 @@
+import { getComplianceFileUrl } from "server/storage";
 import type { ComplianceRecord } from "types/compliance";
 import {
   getComplianceStatus,
   RECORD_CATEGORY_LABELS,
 } from "utils/compliance";
+import Button from "components/Button";
 import ButtonLink from "components/ButtonLink";
 import ComplianceBadge from "components/ComplianceBadge";
 
 import styles from "./ComplianceRecordCard.module.css";
 
 type ComplianceRecordCardProps = Readonly<{
+  assetId: string;
   record: ComplianceRecord;
 }>;
 
-const ComplianceRecordCard = ({ record }: ComplianceRecordCardProps) => {
+const IMAGE_EXTENSIONS = /\.(jpg|jpeg|png|webp)$/i;
+
+const isImageFile = (fileName: string | null): boolean =>
+  Boolean(fileName && IMAGE_EXTENSIONS.test(fileName));
+
+const ComplianceRecordCard = ({
+  assetId,
+  record,
+}: ComplianceRecordCardProps) => {
   const complianceStatus = getComplianceStatus(
     record.is_expired,
     record.is_expiring_soon,
   );
+
+  const fileUrl = getComplianceFileUrl(record.s3_key);
+  const isImage = isImageFile(record.file_name);
+  const isArchived = record.status === "ARCHIVED";
 
   const expirationDisplay = record.does_not_expire
     ? "Does not expire"
@@ -25,14 +40,46 @@ const ComplianceRecordCard = ({ record }: ComplianceRecordCardProps) => {
   const details = [
     { label: "Reference Number", value: record.reference_number || "—" },
     { label: "Expiration", value: expirationDisplay },
-    { label: "File", value: record.file_name || "—" },
-    { label: "Archived", value: record.status === "ARCHIVED" ? "Yes" : "No" },
+    { label: "Notes", value: record.notes || "—" },
+    ...(isArchived ? [{ label: "Status", value: "Archived" }] : []),
   ];
 
-  const hasFile = Boolean(record.s3_key);
+  const previewContent =
+    isImage && fileUrl ? (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={fileUrl}
+        alt={record.title}
+        className={styles.previewImage}
+      />
+    ) : (
+      <div className={styles.pdfPreview}>
+        <span className={styles.fileBadge}>PDF</span>
+        <span className={styles.fileName}>
+          {record.file_name || "Document"}
+        </span>
+        <span className={styles.previewHint}>Open in new tab</span>
+      </div>
+    );
 
   return (
     <article className={styles.article}>
+      {fileUrl ? (
+        <a
+          href={fileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View document ${record.title}`}
+          className={styles.previewLink}
+        >
+          {previewContent}
+        </a>
+      ) : (
+        <div className={styles.emptyPreview}>
+          <span>No file attached</span>
+        </div>
+      )}
+
       <header className={styles.header}>
         <div>
           <h3>{record.title}</h3>
@@ -42,23 +89,41 @@ const ComplianceRecordCard = ({ record }: ComplianceRecordCardProps) => {
         </div>
         <ComplianceBadge status={complianceStatus} />
       </header>
+
       <dl className={styles.dl}>
         {details.map(({ label, value }) => (
           <div key={label} className={styles.detail}>
             <dt className={styles.dt}>{label}</dt>
-            <dd className={styles.dd}>{value}</dd>
+            <dd className={styles.dd} title={value}>
+              {value}
+            </dd>
           </div>
         ))}
       </dl>
+
       <footer className={styles.footer}>
-        <ButtonLink
-          ariaLabel={`View document ${record.title}`}
-          disabled={!hasFile}
-          href="#"
-          variant="secondary"
-        >
-          View Document
-        </ButtonLink>
+        {isArchived ? (
+          <>
+            <Button type="button" variant="secondary">
+              Restore
+            </Button>
+            <Button type="button" variant="secondary">
+              Delete
+            </Button>
+          </>
+        ) : (
+          <>
+            <ButtonLink
+              href={`/assets/${assetId}/records/${record.id}/edit`}
+              variant="secondary"
+            >
+              Edit
+            </ButtonLink>
+            <Button type="button" variant="secondary">
+              Archive
+            </Button>
+          </>
+        )}
       </footer>
     </article>
   );
