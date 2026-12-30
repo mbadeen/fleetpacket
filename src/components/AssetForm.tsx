@@ -2,12 +2,13 @@
 
 import { useActionState, useState, type ChangeEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { createAssetAction } from "server/actions/assets";
+import { createAssetAction, updateAssetAction } from "server/actions/assets";
 import type {
   AssetFieldErrors,
   CreateAssetActionState,
+  EditableAsset,
+  UpdateAssetActionState,
 } from "types/assets";
-
 import { ASSET_TYPE_LABELS, OWNERSHIP_TYPE_LABELS } from "utils/assets";
 import { useToast } from "hooks/useToast";
 import Button from "components/Button";
@@ -21,6 +22,7 @@ import styles from "./AssetForm.module.css";
 
 type AssetFormProps = Readonly<{
   companyId: string;
+  asset?: EditableAsset;
 }>;
 
 type AssetFormValues = Readonly<{
@@ -37,41 +39,45 @@ type AssetFormValues = Readonly<{
   ownership_type: string;
 }>;
 
-const INITIAL_FORM_VALUES: AssetFormValues = {
-  unit_number: "",
-  asset_type: "",
-  year: "",
-  make: "",
-  model: "",
-  vin: "",
-  license_plate: "",
-  plate_state: "MI",
-  is_over_10k_lbs: false,
-  is_interstate: false,
-  ownership_type: "OWNED",
-};
+const buildInitialValues = (asset?: EditableAsset): AssetFormValues => ({
+  unit_number: asset?.unit_number ?? "",
+  asset_type: asset?.asset_type ?? "",
+  year: asset?.year !== null && asset?.year !== undefined ? String(asset.year) : "",
+  make: asset?.make ?? "",
+  model: asset?.model ?? "",
+  vin: asset?.vin ?? "",
+  license_plate: asset?.license_plate ?? "",
+  plate_state: asset?.plate_state ?? "MI",
+  is_over_10k_lbs: asset?.is_over_10k_lbs ?? false,
+  is_interstate: asset?.is_interstate ?? false,
+  ownership_type: asset?.ownership_type ?? "OWNED",
+});
 
-const INITIAL_STATE: CreateAssetActionState = {
+type FormActionState = CreateAssetActionState | UpdateAssetActionState;
+
+const INITIAL_STATE: FormActionState = {
   status: "idle",
   message: "",
 };
 
-const AssetForm = ({ companyId }: AssetFormProps) => {
+const AssetForm = ({ companyId, asset }: AssetFormProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const { showToast } = useToast();
+  const isEditMode = Boolean(asset);
 
   const [prevPathname, setPrevPathname] = useState(pathname);
-  const [formValues, setFormValues] =
-    useState<AssetFormValues>(INITIAL_FORM_VALUES);
+  const [formValues, setFormValues] = useState<AssetFormValues>(() =>
+    buildInitialValues(asset),
+  );
   const [fieldErrors, setFieldErrors] = useState<AssetFieldErrors | undefined>(
-  undefined,
-);
+    undefined,
+  );
 
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
-    if (pathname.endsWith("/assets/new")) {
-      setFormValues(INITIAL_FORM_VALUES);
+    if (!isEditMode && pathname.endsWith("/assets/new")) {
+      setFormValues(buildInitialValues());
       setFieldErrors(undefined);
     }
   }
@@ -99,18 +105,25 @@ const AssetForm = ({ companyId }: AssetFormProps) => {
   };
 
   const handleAction = async (
-    prevState: CreateAssetActionState,
+    prevState: FormActionState,
     formData: FormData,
-  ): Promise<CreateAssetActionState> => {
-    const result = await createAssetAction(companyId, prevState, formData);
+  ): Promise<FormActionState> => {
+    const result = asset
+      ? await updateAssetAction(companyId, asset.id, prevState, formData)
+      : await createAssetAction(companyId, prevState, formData);
 
     setFieldErrors(result.fieldErrors);
 
-    if (result.status === "success" && result.assetId) {
-      setFormValues(INITIAL_FORM_VALUES);
-      setFieldErrors(undefined);
-      showToast("success", result.message);
-      router.push(`/assets/${result.assetId}`);
+    if (result.status === "success") {
+      if (asset) {
+        showToast("success", result.message);
+        router.push(`/assets/${asset.id}`);
+      } else if ("assetId" in result && result.assetId) {
+        setFormValues(buildInitialValues());
+        setFieldErrors(undefined);
+        showToast("success", result.message);
+        router.push(`/assets/${result.assetId}`);
+      }
     } else if (result.status === "error" && result.message) {
       showToast("error", result.message);
     }
@@ -122,6 +135,15 @@ const AssetForm = ({ companyId }: AssetFormProps) => {
     handleAction,
     INITIAL_STATE,
   );
+
+  const cancelHref = asset ? `/assets/${asset.id}` : "/assets";
+  const submitLabel = isEditMode
+    ? isPending
+      ? "Saving Changes..."
+      : "Save Changes"
+    : isPending
+      ? "Saving Asset..."
+      : "Save Asset";
 
   return (
     <form
@@ -253,11 +275,11 @@ const AssetForm = ({ companyId }: AssetFormProps) => {
       </section>
 
       <footer className={styles.footer}>
-        <ButtonLink href="/assets" variant="secondary">
+        <ButtonLink href={cancelHref} variant="secondary">
           Cancel
         </ButtonLink>
         <Button type="submit" variant="primary" disabled={isPending}>
-          {isPending ? "Saving Asset..." : "Save Asset"}
+          {submitLabel}
         </Button>
       </footer>
     </form>

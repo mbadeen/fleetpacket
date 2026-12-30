@@ -2,9 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import {
+  deleteComplianceRecordById,
   getComplianceRecordById,
   insertAssetComplianceRecord,
   updateAssetComplianceRecord,
+  updateComplianceRecordStatus,
 } from "server/db/compliance";
 import {
   buildComplianceStorageKey,
@@ -17,6 +19,7 @@ import type {
   CreateComplianceRecordActionState,
   UpdateComplianceRecordActionState,
 } from "types/compliance";
+import type { ActionState } from "types/ui";
 import { ASSET_RECORD_CATEGORY_LABELS } from "utils/compliance";
 import { toOptionalString } from "utils/ui";
 
@@ -87,7 +90,7 @@ export const createAssetComplianceRecordAction = async (
     let s3Key: string | null = null;
     let fileName: string | null = null;
 
-    if (fileValidation && fileValidation.ok) {
+    if (fileValidation?.ok) {
       fileName = fileValidation.file.name;
       s3Key = buildComplianceStorageKey(companyId, assetId, fileName);
       await uploadComplianceFile(fileValidation.file, s3Key);
@@ -190,9 +193,9 @@ export const updateAssetComplianceRecordAction = async (
   try {
     let nextS3Key = existing.s3_key;
     let nextFileName = existing.file_name;
-    const hasNewFile = Boolean(fileValidation && fileValidation.ok);
+    const hasNewFile = Boolean(fileValidation?.ok);
 
-    if (fileValidation && fileValidation.ok) {
+    if (fileValidation?.ok) {
       nextFileName = fileValidation.file.name;
       nextS3Key = buildComplianceStorageKey(companyId, assetId, nextFileName);
       await uploadComplianceFile(fileValidation.file, nextS3Key);
@@ -234,6 +237,94 @@ export const updateAssetComplianceRecordAction = async (
     return {
       status: "error",
       message: "Unable to update compliance record. Please try again.",
+    };
+  }
+};
+
+export const archiveComplianceRecordAction = async (
+  companyId: string,
+  assetId: string,
+  recordId: string,
+): Promise<ActionState> => {
+  try {
+    const updated = await updateComplianceRecordStatus(
+      companyId,
+      assetId,
+      recordId,
+      "ARCHIVED",
+    );
+
+    if (!updated) {
+      return { status: "error", message: "Compliance record not found." };
+    }
+
+    revalidatePath(`/assets/${assetId}`);
+    revalidatePath("/assets");
+
+    return { status: "success", message: "Compliance record archived." };
+  } catch {
+    return {
+      status: "error",
+      message: "Unable to archive compliance record.",
+    };
+  }
+};
+
+export const restoreComplianceRecordAction = async (
+  companyId: string,
+  assetId: string,
+  recordId: string,
+): Promise<ActionState> => {
+  try {
+    const updated = await updateComplianceRecordStatus(
+      companyId,
+      assetId,
+      recordId,
+      "ACTIVE",
+    );
+
+    if (!updated) {
+      return { status: "error", message: "Compliance record not found." };
+    }
+
+    revalidatePath(`/assets/${assetId}`);
+    revalidatePath("/assets");
+
+    return { status: "success", message: "Compliance record restored." };
+  } catch {
+    return {
+      status: "error",
+      message: "Unable to restore compliance record.",
+    };
+  }
+};
+
+export const deleteComplianceRecordAction = async (
+  companyId: string,
+  assetId: string,
+  recordId: string,
+): Promise<ActionState> => {
+  try {
+    const { deleted, s3Key } = await deleteComplianceRecordById(
+      companyId,
+      assetId,
+      recordId,
+    );
+
+    if (!deleted) {
+      return { status: "error", message: "Compliance record not found." };
+    }
+
+    await deleteComplianceFile(s3Key);
+
+    revalidatePath(`/assets/${assetId}`);
+    revalidatePath("/assets");
+
+    return { status: "success", message: "Compliance record deleted." };
+  } catch {
+    return {
+      status: "error",
+      message: "Unable to delete compliance record.",
     };
   }
 };

@@ -4,12 +4,13 @@ import {
   getComplianceStatus,
   RECORD_CATEGORY_LABELS,
 } from "utils/compliance";
-import Button from "components/Button";
-import ButtonLink from "components/ButtonLink";
 import ComplianceBadge from "components/ComplianceBadge";
+import ComplianceRecordActions from "components/ComplianceRecordActions";
 import ExpandableText from "components/ExpandableText";
 
 import styles from "./ComplianceRecordCard.module.css";
+
+const DEMO_COMPANY_ID = "11111111-1111-1111-1111-111111111111";
 
 type ComplianceRecordCardProps = Readonly<{
   assetId: string;
@@ -41,7 +42,7 @@ const ComplianceRecordCard = ({
   const details = [
     { label: "Reference Number", value: record.reference_number || "—" },
     { label: "Expiration", value: expirationDisplay },
-    ...(isArchived ? [{ label: "Status", value: "Archived" }] : []),
+    { label: "Status", value: isArchived ? "Archived" : "Active" },
   ];
 
   const previewContent =
@@ -107,30 +108,14 @@ const ComplianceRecordCard = ({
         <ExpandableText label="Notes" text={record.notes} />
       </dl>
 
-
       <footer className={styles.footer}>
-        {isArchived ? (
-          <>
-            <Button type="button" variant="secondary">
-              Restore
-            </Button>
-            <Button type="button" variant="secondary">
-              Delete
-            </Button>
-          </>
-        ) : (
-          <>
-            <ButtonLink
-              href={`/assets/${assetId}/records/${record.id}/edit`}
-              variant="secondary"
-            >
-              Edit
-            </ButtonLink>
-            <Button type="button" variant="secondary">
-              Archive
-            </Button>
-          </>
-        )}
+        <ComplianceRecordActions
+          companyId={DEMO_COMPANY_ID}
+          assetId={assetId}
+          recordId={record.id}
+          recordTitle={record.title}
+          isArchived={isArchived}
+        />
       </footer>
     </article>
   );

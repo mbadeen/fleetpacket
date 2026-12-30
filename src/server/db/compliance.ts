@@ -2,6 +2,7 @@ import "server-only";
 import pool from "server/db";
 import type {
   AssetRecordCategory,
+  DocStatus,
   NewAssetComplianceRecordInput,
   UpdateAssetComplianceRecordInput,
 } from "types/compliance";
@@ -121,4 +122,49 @@ export const updateAssetComplianceRecord = async (
   );
 
   return (rowCount ?? 0) > 0;
+};
+
+export const updateComplianceRecordStatus = async (
+  companyId: string,
+  assetId: string,
+  recordId: string,
+  status: DocStatus,
+): Promise<boolean> => {
+  const { rowCount } = await pool.query(
+    `
+    UPDATE compliance_records
+    SET status = $1
+    WHERE id = $2
+      AND asset_id = $3
+      AND company_id = $4
+      AND scope = 'ASSET'
+    `,
+    [status, recordId, assetId, companyId],
+  );
+
+  return (rowCount ?? 0) > 0;
+};
+
+export const deleteComplianceRecordById = async (
+  companyId: string,
+  assetId: string,
+  recordId: string,
+): Promise<{ readonly deleted: boolean; readonly s3Key: string | null }> => {
+  const { rows } = await pool.query<{ s3_key: string | null }>(
+    `
+    DELETE FROM compliance_records
+    WHERE id = $1
+      AND asset_id = $2
+      AND company_id = $3
+      AND scope = 'ASSET'
+    RETURNING s3_key
+    `,
+    [recordId, assetId, companyId],
+  );
+
+  if (rows.length === 0) {
+    return { deleted: false, s3Key: null };
+  }
+
+  return { deleted: true, s3Key: rows[0].s3_key };
 };

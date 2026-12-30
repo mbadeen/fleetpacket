@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
 import { getAssetDetailsById } from "server/db/assets";
 import { ASSET_TYPE_LABELS } from "utils/assets";
+import AssetDetailsActions from "components/AssetDetailsActions";
 import AssetDetailsDescription from "components/AssetDetailsDescription";
-import ButtonLink from "components/ButtonLink";
 import ComplianceRecordGrid from "components/ComplianceRecordGrid";
 
 import styles from "./AssetDetailsView.module.css";
+
+const DEMO_COMPANY_ID = "11111111-1111-1111-1111-111111111111";
 
 type AssetDetailsViewProps = Readonly<{
   params: Promise<{ id: string }>;
@@ -27,12 +29,12 @@ const AssetDetailsView = async ({ params }: AssetDetailsViewProps) => {
           <p>{ASSET_TYPE_LABELS[asset.asset_type]}</p>
         </article>
         <div className={styles.actions}>
-          <ButtonLink href="/assets" variant="secondary">
-            Back to Assets
-          </ButtonLink>
-          <ButtonLink href={`/assets/${asset.id}/records/new`} variant="primary">
-            Add Record
-          </ButtonLink>
+          <AssetDetailsActions
+            companyId={DEMO_COMPANY_ID}
+            assetId={asset.id}
+            unitNumber={asset.unit_number}
+            isActive={asset.is_active}
+          />
         </div>
       </header>
 

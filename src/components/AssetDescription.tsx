@@ -1,20 +1,21 @@
 import type { AssetSummary } from "types/assets";
+
 import styles from "./AssetDescription.module.css";
 
 type AssetDescriptionProps = Readonly<{
-  asset: Pick<
-    AssetSummary,
-    "year" | "make" | "model" | "license_plate" | "total_docs"
-  >;
+  asset: AssetSummary;
 }>;
 
 const AssetDescription = ({ asset }: AssetDescriptionProps) => {
+  const vehicle = [asset.year, asset.make, asset.model]
+    .filter(Boolean)
+    .join(" ");
+
   const details = [
-    { label: "Year", value: asset.year ?? "—" },
-    { label: "Make", value: asset.make || "—" },
-    { label: "Model", value: asset.model || "—" },
-    { label: "Plate", value: asset.license_plate || "—" },
-    { label: "Documents", value: asset.total_docs },
+    { label: "Vehicle", value: vehicle || "—" },
+    { label: "License Plate", value: asset.license_plate || "—" },
+    { label: "Total Records", value: asset.total_docs },
+    { label: "Status", value: asset.is_active ? "Active" : "Archived" },
   ];
 
   return (

@@ -49,3 +49,8 @@
 .selected {
   border-color: var(--brand-primary);
 }
+
+.archivedActions {
+  display: flex;
+  gap: 0.75rem;
+}
