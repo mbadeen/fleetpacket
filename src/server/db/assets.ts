@@ -1,10 +1,9 @@
-import 'server-only';
-import pool from 'server/db';
+import "server-only";
+import pool from "server/db";
 import type { AssetDetail, AssetSummary, NewAssetInput } from "types/assets";
 
-
 export const getAssetsWithComplianceSummary = async (
-  companyId: string
+  companyId: string,
 ): Promise<readonly AssetSummary[]> => {
   const query = `
     SELECT
@@ -40,7 +39,7 @@ export const getAssetsWithComplianceSummary = async (
 };
 
 export const getAssetDetailsById = async (
-  assetId: string
+  assetId: string,
 ): Promise<AssetDetail | null> => {
   const query = `
     SELECT
@@ -74,6 +73,7 @@ export const getAssetDetailsById = async (
                     'record_category', cr.record_category,
                     'title', cr.title,
                     'reference_number', cr.reference_number,
+                    'notes', cr.notes,
                     'file_name', cr.file_name,
                     's3_key', cr.s3_key,
                     'does_not_expire', cr.does_not_expire,
@@ -112,7 +112,7 @@ export const getAssetDetailsById = async (
 };
 
 export const insertAsset = async (
-  input: NewAssetInput
+  input: NewAssetInput,
 ): Promise<{ id: string }> => {
   const qrToken = `qr_${crypto.randomUUID()}`;
 

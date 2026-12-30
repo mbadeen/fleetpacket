@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import AddComplianceRecordForm from "components/AddComplianceRecordForm";
 import ButtonLink from "components/ButtonLink";
+import ComplianceRecordForm from "components/ComplianceRecordForm";
 import FormSkeleton from "components/FormSkeleton";
 import HeaderSkeleton from "components/HeaderSkeleton";
 
@@ -28,7 +28,7 @@ const NewComplianceRecordSection = async ({
           Back to Asset
         </ButtonLink>
       </header>
-      <AddComplianceRecordForm companyId={DEMO_COMPANY_ID} assetId={id} />
+      <ComplianceRecordForm companyId={DEMO_COMPANY_ID} assetId={id} />
     </>
   );
 };

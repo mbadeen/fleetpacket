@@ -2,26 +2,32 @@
 
 import { useActionState, useState, type ChangeEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { createAssetComplianceRecordAction } from "server/actions/compliance";
+import {
+  createAssetComplianceRecordAction,
+  updateAssetComplianceRecordAction,
+} from "server/actions/compliance";
+import type { EditableComplianceRecord } from "server/db/compliance";
 import type {
   ComplianceRecordFieldErrors,
   CreateComplianceRecordActionState,
+  UpdateComplianceRecordActionState,
 } from "types/compliance";
 import { ASSET_RECORD_CATEGORY_LABELS } from "utils/compliance";
 import { useToast } from "hooks/useToast";
 import Button from "components/Button";
 import ButtonLink from "components/ButtonLink";
 import CheckboxInput from "components/CheckboxInput";
+import FileInput from "components/FileInput";
 import SelectInput from "components/SelectInput";
 import TextAreaInput from "components/TextAreaInput";
 import TextInput from "components/TextInput";
-import FileInput from "components/FileInput";
 
 import formStyles from "components/Form.module.css";
 
-type AddComplianceRecordFormProps = Readonly<{
+type ComplianceRecordFormProps = Readonly<{
   companyId: string;
   assetId: string;
+  record?: EditableComplianceRecord;
 }>;
 
 type RecordFormValues = Readonly<{
@@ -33,40 +39,51 @@ type RecordFormValues = Readonly<{
   expiration_date: string;
 }>;
 
-const INITIAL_FORM_VALUES: RecordFormValues = {
-  record_category: "",
-  title: "",
-  reference_number: "",
-  notes: "",
-  does_not_expire: false,
-  expiration_date: "",
-};
+const buildInitialValues = (
+  record?: EditableComplianceRecord,
+): RecordFormValues => ({
+  record_category: record?.record_category ?? "",
+  title: record?.title ?? "",
+  reference_number: record?.reference_number ?? "",
+  notes: record?.notes ?? "",
+  does_not_expire: record?.does_not_expire ?? false,
+  expiration_date: record?.expiration_date ?? "",
+});
 
-const INITIAL_STATE: CreateComplianceRecordActionState = {
+type FormActionState =
+  | CreateComplianceRecordActionState
+  | UpdateComplianceRecordActionState;
+
+const INITIAL_STATE: FormActionState = {
   status: "idle",
   message: "",
 };
 
-const AddComplianceRecordForm = ({
+const ComplianceRecordForm = ({
   companyId,
   assetId,
-}: AddComplianceRecordFormProps) => {
+  record,
+}: ComplianceRecordFormProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const { showToast } = useToast();
+  const isEditMode = Boolean(record);
 
   const [prevPathname, setPrevPathname] = useState(pathname);
-  const [formValues, setFormValues] =
-    useState<RecordFormValues>(INITIAL_FORM_VALUES);
+  const [formValues, setFormValues] = useState<RecordFormValues>(() =>
+    buildInitialValues(record),
+  );
   const [fieldErrors, setFieldErrors] = useState<
     ComplianceRecordFieldErrors | undefined
   >(undefined);
+  const [fileInputKey, setFileInputKey] = useState(0);
 
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
-    if (pathname.endsWith("/records/new")) {
-      setFormValues(INITIAL_FORM_VALUES);
+    if (!isEditMode && pathname.endsWith("/records/new")) {
+      setFormValues(buildInitialValues());
       setFieldErrors(undefined);
+      setFileInputKey((prev) => prev + 1);
     }
   }
 
@@ -99,20 +116,31 @@ const AddComplianceRecordForm = ({
   };
 
   const handleAction = async (
-    prevState: CreateComplianceRecordActionState,
+    prevState: FormActionState,
     formData: FormData,
-  ): Promise<CreateComplianceRecordActionState> => {
-    const result = await createAssetComplianceRecordAction(
-      companyId,
-      assetId,
-      prevState,
-      formData,
-    );
+  ): Promise<FormActionState> => {
+    const result = record
+      ? await updateAssetComplianceRecordAction(
+          companyId,
+          assetId,
+          record.id,
+          prevState,
+          formData,
+        )
+      : await createAssetComplianceRecordAction(
+          companyId,
+          assetId,
+          prevState,
+          formData,
+        );
 
     setFieldErrors(result.fieldErrors);
 
     if (result.status === "success") {
-      setFormValues(INITIAL_FORM_VALUES);
+      if (!isEditMode) {
+        setFormValues(buildInitialValues());
+        setFileInputKey((prev) => prev + 1);
+      }
       setFieldErrors(undefined);
       showToast("success", result.message);
       router.push(`/assets/${assetId}`);
@@ -123,7 +151,26 @@ const AddComplianceRecordForm = ({
     return result;
   };
 
-  const [, formAction, isPending] = useActionState(handleAction, INITIAL_STATE);
+  const [, formAction, isPending] = useActionState(
+    handleAction,
+    INITIAL_STATE,
+  );
+
+  const fileLabel = isEditMode
+    ? "Replace Document File (PDF or Photo)"
+    : "Document File (PDF or Photo)";
+
+  const fileHint = record?.file_name
+    ? `Current file: ${record.file_name}. Choose a new PDF, JPG, PNG, or WebP (up to 10 MB) to replace it.`
+    : "Optional. Accepted formats: PDF, JPG, PNG, or WebP up to 10 MB.";
+
+  const submitLabel = isEditMode
+    ? isPending
+      ? "Saving Changes..."
+      : "Save Changes"
+    : isPending
+      ? "Saving Record..."
+      : "Save Record";
 
   return (
     <form
@@ -182,17 +229,19 @@ const AddComplianceRecordForm = ({
           </div>
           <div className={formStyles.fullWidth}>
             <FileInput
+              key={fileInputKey}
               id="file"
               name="file"
-              label="Document File (PDF or Photo)"
+              label={fileLabel}
               accept="application/pdf,image/jpeg,image/png,image/webp"
-              hint="Optional. Accepted formats: PDF, JPG, PNG, or WebP up to 10 MB."
+              hint={fileHint}
               onChange={handleFieldChange}
               error={fieldErrors?.file}
             />
           </div>
         </div>
       </section>
+
       <section className={formStyles.section}>
         <h2>Expiration &amp; Renewal</h2>
         <div className={formStyles.grid}>
@@ -225,11 +274,11 @@ const AddComplianceRecordForm = ({
           Cancel
         </ButtonLink>
         <Button type="submit" variant="primary" disabled={isPending}>
-          {isPending ? "Saving Record..." : "Save Record"}
+          {submitLabel}
         </Button>
       </footer>
     </form>
   );
 };
 
-export default AddComplianceRecordForm;
+export default ComplianceRecordForm;

@@ -1,6 +1,6 @@
 import "server-only";
 import { existsSync } from "node:fs";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const ALLOWED_MIME_TYPES = new Set([
@@ -66,6 +66,19 @@ export const uploadComplianceFile = async (
 
   await mkdir(path.dirname(destinationPath), { recursive: true });
   await writeFile(destinationPath, buffer);
+};
+
+export const deleteComplianceFile = async (
+  s3Key: string | null,
+): Promise<void> => {
+  if (!s3Key) {
+    return;
+  }
+
+  const localFilePath = path.join(process.cwd(), "public", "uploads", s3Key);
+  if (existsSync(localFilePath)) {
+    await unlink(localFilePath);
+  }
 };
 
 export const getComplianceFileUrl = (s3Key: string | null): string | null => {

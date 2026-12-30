@@ -1,25 +1,36 @@
 import type { ComplianceRecord } from "types/compliance";
 import ComplianceRecordCard from "components/ComplianceRecordCard";
-import EmptyState from "components/EmptyState";
 
 import styles from "./ComplianceRecordGrid.module.css";
 
 type ComplianceRecordGridProps = Readonly<{
+  assetId: string;
   records: readonly ComplianceRecord[];
 }>;
 
-const ComplianceRecordGrid = ({ records }: ComplianceRecordGridProps) =>
-  records.length ? (
+const ComplianceRecordGrid = ({
+  assetId,
+  records,
+}: ComplianceRecordGridProps) => {
+  if (records.length === 0) {
+    return (
+      <div className={styles.empty}>
+        <p>No compliance records found for this asset.</p>
+      </div>
+    );
+  }
+
+  return (
     <div className={styles.grid}>
       {records.map((record) => (
-        <ComplianceRecordCard key={record.id} record={record} />
+        <ComplianceRecordCard
+          key={record.id}
+          assetId={assetId}
+          record={record}
+        />
       ))}
     </div>
-  ) : (
-    <EmptyState
-      title="No compliance records yet"
-      message="Add an inspection, registration, or insurance document to start tracking compliance for this asset."
-    />
   );
+};
 
 export default ComplianceRecordGrid;

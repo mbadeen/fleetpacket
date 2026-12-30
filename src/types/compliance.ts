@@ -54,6 +54,20 @@ export type NewAssetComplianceRecordInput = Readonly<{
   expiration_date: string | null;
 }>;
 
+export type UpdateAssetComplianceRecordInput = Readonly<{
+  id: string;
+  company_id: string;
+  asset_id: string;
+  record_category: AssetRecordCategory;
+  title: string;
+  reference_number: string | null;
+  notes: string | null;
+  s3_key: string | null;
+  file_name: string | null;
+  does_not_expire: boolean;
+  expiration_date: string | null;
+}>;
+
 export type ComplianceRecordFieldErrors = FormFieldErrors<
   | "record_category"
   | "title"
@@ -67,3 +81,6 @@ export type CreateComplianceRecordActionState = ActionState<
   ComplianceRecordFieldErrors,
   { readonly recordId?: string }
 >;
+
+export type UpdateComplianceRecordActionState =
+  ActionState<ComplianceRecordFieldErrors>;

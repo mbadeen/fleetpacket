@@ -29,7 +29,7 @@ export type ActionState<
     string,
     string | undefined
   >,
-  TData extends Record<string, unknown> = Record<string, never>,
+  TData extends Record<string, unknown> = Record<string, unknown>,
 > = Readonly<
   {
     status: ActionStatus;

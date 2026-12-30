@@ -30,23 +30,22 @@ const AssetDetailsView = async ({ params }: AssetDetailsViewProps) => {
           <ButtonLink href="/assets" variant="secondary">
             Back to Assets
           </ButtonLink>
-          <ButtonLink
-            href={`/assets/${asset.id}/records/new`}
-            variant="primary"
-          >
+          <ButtonLink href={`/assets/${asset.id}/records/new`} variant="primary">
             Add Record
           </ButtonLink>
         </div>
       </header>
+
       <section aria-label="Asset specifications">
         <AssetDetailsDescription asset={asset} />
       </section>
+
       <section
         className={styles.recordsSection}
         aria-labelledby="records-heading"
       >
         <h2 id="records-heading">Compliance Records</h2>
-        <ComplianceRecordGrid records={asset.records} />
+        <ComplianceRecordGrid assetId={asset.id} records={asset.records} />
       </section>
     </>
   );

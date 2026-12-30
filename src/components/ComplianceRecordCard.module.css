@@ -4,6 +4,8 @@
   border-radius: 0.25rem;
   display: grid;
   grid-template-rows: auto auto 1fr auto;
+  min-width: 0;
+  overflow: hidden;
   padding: 1rem;
   transition: border-color 0.3s ease, background-color 0.3s ease;
 }
@@ -43,8 +45,10 @@
   display: grid;
   gap: 0.25rem;
   justify-items: center;
+  min-width: 0;
   padding: 0.75rem;
   text-align: center;
+  width: 100%;
 }
 
 .fileBadge {
@@ -80,20 +84,39 @@
   align-items: flex-start;
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
-  gap: 1rem;
+  gap: 0.75rem;
   justify-content: space-between;
+  min-width: 0;
   padding-bottom: 0.75rem;
+}
+
+.titleGroup {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  line-height: 1.375;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .category {
   color: var(--text-muted);
   font-size: 0.875rem;
   font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dl {
   display: grid;
   gap: 0.5rem;
+  min-width: 0;
   padding: 0.75rem 0;
 }
 
@@ -102,6 +125,7 @@
   display: flex;
   gap: 1rem;
   justify-content: space-between;
+  min-width: 0;
 }
 
 .dt {

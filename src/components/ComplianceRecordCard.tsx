@@ -7,6 +7,7 @@ import {
 import Button from "components/Button";
 import ButtonLink from "components/ButtonLink";
 import ComplianceBadge from "components/ComplianceBadge";
+import ExpandableText from "components/ExpandableText";
 
 import styles from "./ComplianceRecordCard.module.css";
 
@@ -40,7 +41,6 @@ const ComplianceRecordCard = ({
   const details = [
     { label: "Reference Number", value: record.reference_number || "—" },
     { label: "Expiration", value: expirationDisplay },
-    { label: "Notes", value: record.notes || "—" },
     ...(isArchived ? [{ label: "Status", value: "Archived" }] : []),
   ];
 
@@ -81,9 +81,14 @@ const ComplianceRecordCard = ({
       )}
 
       <header className={styles.header}>
-        <div>
-          <h3>{record.title}</h3>
-          <p className={styles.category}>
+        <div className={styles.titleGroup}>
+          <h3 className={styles.title} title={record.title}>
+            {record.title}
+          </h3>
+          <p
+            className={styles.category}
+            title={RECORD_CATEGORY_LABELS[record.record_category]}
+          >
             {RECORD_CATEGORY_LABELS[record.record_category]}
           </p>
         </div>
@@ -99,7 +104,9 @@ const ComplianceRecordCard = ({
             </dd>
           </div>
         ))}
+        <ExpandableText label="Notes" text={record.notes} />
       </dl>
+
 
       <footer className={styles.footer}>
         {isArchived ? (
