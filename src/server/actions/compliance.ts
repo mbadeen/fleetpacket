@@ -5,7 +5,9 @@ import {
   deleteComplianceRecordById,
   getComplianceRecordById,
   insertAssetComplianceRecord,
+  updateAllAssetRecordsPacketInclusion,
   updateAssetComplianceRecord,
+  updateComplianceRecordPacketInclusion,
   updateComplianceRecordStatus,
 } from "server/db/compliance";
 import {
@@ -124,7 +126,6 @@ export const createAssetComplianceRecordAction = async (
     };
   }
 };
-
 export const updateAssetComplianceRecordAction = async (
   companyId: string,
   assetId: string,
@@ -240,7 +241,6 @@ export const updateAssetComplianceRecordAction = async (
     };
   }
 };
-
 export const archiveComplianceRecordAction = async (
   companyId: string,
   assetId: string,
@@ -295,6 +295,66 @@ export const restoreComplianceRecordAction = async (
     return {
       status: "error",
       message: "Unable to restore compliance record.",
+    };
+  }
+};
+
+export const toggleRecordPacketInclusionAction = async (
+  companyId: string,
+  assetId: string,
+  recordId: string,
+  includeInPacket: boolean,
+): Promise<ActionState> => {
+  try {
+    const updated = await updateComplianceRecordPacketInclusion(
+      companyId,
+      assetId,
+      recordId,
+      includeInPacket,
+    );
+
+    if (!updated) {
+      return { status: "error", message: "Compliance record not found." };
+    }
+
+    revalidatePath(`/assets/${assetId}`);
+
+    return {
+      status: "success",
+      message: includeInPacket ? "Added to packet." : "Removed from packet.",
+    };
+  } catch {
+    return {
+      status: "error",
+      message: "Unable to update packet selection.",
+    };
+  }
+};
+
+export const setAllAssetRecordsPacketInclusionAction = async (
+  companyId: string,
+  assetId: string,
+  includeInPacket: boolean,
+): Promise<ActionState> => {
+  try {
+    await updateAllAssetRecordsPacketInclusion(
+      companyId,
+      assetId,
+      includeInPacket,
+    );
+
+    revalidatePath(`/assets/${assetId}`);
+
+    return {
+      status: "success",
+      message: includeInPacket
+        ? "All active records added to packet."
+        : "Packet selection cleared.",
+    };
+  } catch {
+    return {
+      status: "error",
+      message: "Unable to update packet selection.",
     };
   }
 };

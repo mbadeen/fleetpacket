@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getAssetDetailsById } from "server/db/assets";
+import { getComplianceFileUrl } from "server/storage";
 import { ASSET_TYPE_LABELS } from "utils/assets";
 import AssetDetailsActions from "components/AssetDetailsActions";
 import AssetDetailsDescription from "components/AssetDetailsDescription";
@@ -20,6 +21,11 @@ const AssetDetailsView = async ({ params }: AssetDetailsViewProps) => {
   if (!asset) {
     notFound();
   }
+
+  const recordsWithUrls = asset.records.map((record) => ({
+    ...record,
+    fileUrl: getComplianceFileUrl(record.s3_key),
+  }));
 
   return (
     <>
@@ -47,7 +53,7 @@ const AssetDetailsView = async ({ params }: AssetDetailsViewProps) => {
         aria-labelledby="records-heading"
       >
         <h2 id="records-heading">Compliance Records</h2>
-        <ComplianceRecordGrid assetId={asset.id} records={asset.records} />
+        <ComplianceRecordGrid assetId={asset.id} records={recordsWithUrls} />
       </section>
     </>
   );

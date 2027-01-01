@@ -145,6 +145,47 @@ export const updateComplianceRecordStatus = async (
   return (rowCount ?? 0) > 0;
 };
 
+export const updateComplianceRecordPacketInclusion = async (
+  companyId: string,
+  assetId: string,
+  recordId: string,
+  includeInPacket: boolean,
+): Promise<boolean> => {
+  const { rowCount } = await pool.query(
+    `
+    UPDATE compliance_records
+    SET include_in_packet = $1
+    WHERE id = $2
+      AND asset_id = $3
+      AND company_id = $4
+      AND scope = 'ASSET'
+    `,
+    [includeInPacket, recordId, assetId, companyId],
+  );
+
+  return (rowCount ?? 0) > 0;
+};
+
+export const updateAllAssetRecordsPacketInclusion = async (
+  companyId: string,
+  assetId: string,
+  includeInPacket: boolean,
+): Promise<boolean> => {
+  const { rowCount } = await pool.query(
+    `
+    UPDATE compliance_records
+    SET include_in_packet = $1
+    WHERE asset_id = $2
+      AND company_id = $3
+      AND scope = 'ASSET'
+      AND status = 'ACTIVE'
+    `,
+    [includeInPacket, assetId, companyId],
+  );
+
+  return (rowCount ?? 0) > 0;
+};
+
 export const deleteComplianceRecordById = async (
   companyId: string,
   assetId: string,

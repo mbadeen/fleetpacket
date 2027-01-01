@@ -1,4 +1,5 @@
-import { getComplianceFileUrl } from "server/storage";
+"use client";
+
 import type { ComplianceRecord } from "types/compliance";
 import {
   getComplianceStatus,
@@ -15,6 +16,9 @@ const DEMO_COMPANY_ID = "11111111-1111-1111-1111-111111111111";
 type ComplianceRecordCardProps = Readonly<{
   assetId: string;
   record: ComplianceRecord;
+  fileUrl: string | null;
+  isIncludedInPacket: boolean;
+  onTogglePacketInclusion: (recordId: string, nextValue: boolean) => void;
 }>;
 
 const IMAGE_EXTENSIONS = /\.(jpg|jpeg|png|webp)$/i;
@@ -25,13 +29,15 @@ const isImageFile = (fileName: string | null): boolean =>
 const ComplianceRecordCard = ({
   assetId,
   record,
+  fileUrl,
+  isIncludedInPacket,
+  onTogglePacketInclusion,
 }: ComplianceRecordCardProps) => {
   const complianceStatus = getComplianceStatus(
     record.is_expired,
     record.is_expiring_soon,
   );
 
-  const fileUrl = getComplianceFileUrl(record.s3_key);
   const isImage = isImageFile(record.file_name);
   const isArchived = record.status === "ARCHIVED";
 
@@ -63,8 +69,12 @@ const ComplianceRecordCard = ({
       </div>
     );
 
+  const isSelectedActive = !isArchived && isIncludedInPacket;
+
   return (
-    <article className={styles.article}>
+    <article
+      className={`${styles.article} ${isSelectedActive ? styles.selected : ""}`.trim()}
+    >
       {fileUrl ? (
         <a
           href={fileUrl}
@@ -109,13 +119,29 @@ const ComplianceRecordCard = ({
       </dl>
 
       <footer className={styles.footer}>
-        <ComplianceRecordActions
-          companyId={DEMO_COMPANY_ID}
-          assetId={assetId}
-          recordId={record.id}
-          recordTitle={record.title}
-          isArchived={isArchived}
-        />
+        {!isArchived && (
+          <label className={styles.label}>
+            <input
+              type="checkbox"
+              className={styles.checkbox}
+              checked={isIncludedInPacket}
+              onChange={(event) =>
+                onTogglePacketInclusion(record.id, event.target.checked)
+              }
+              aria-label={`Include ${record.title} in packet`}
+            />
+            <span>Add to packet</span>
+          </label>
+        )}
+        <div className={styles.actions}>
+          <ComplianceRecordActions
+            companyId={DEMO_COMPANY_ID}
+            assetId={assetId}
+            recordId={record.id}
+            recordTitle={record.title}
+            isArchived={isArchived}
+          />
+        </div>
       </footer>
     </article>
   );

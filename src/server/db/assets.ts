@@ -97,6 +97,7 @@ export const getAssetDetailsById = async (
                     'does_not_expire', cr.does_not_expire,
                     'expiration_date', cr.expiration_date::text,
                     'status', cr.status,
+                    'include_in_packet', cr.include_in_packet,
                     'is_expired', CASE
                         WHEN cr.does_not_expire = FALSE
                          AND cr.expiration_date < CURRENT_DATE THEN 1

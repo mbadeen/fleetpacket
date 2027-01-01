@@ -37,6 +37,7 @@ export type ComplianceRecord = Readonly<{
   does_not_expire: boolean;
   expiration_date: string | null;
   status: DocStatus;
+  include_in_packet: boolean;
   is_expired: number;
   is_expiring_soon: number;
 }>;
